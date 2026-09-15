@@ -173,8 +173,8 @@
   .tangible-appearance-shade__mark {
     display: grid;
     place-items: center;
-    inline-size: 26px;
-    block-size: 26px;
+    inline-size: var(--tui-control-height-sm,1.5rem);
+    block-size: var(--tui-control-height-sm,1.5rem);
     border-radius: 50%;
     background: currentColor;
 
@@ -187,6 +187,31 @@
   // Custom-mode tiles are ColorField variant="bare" (TUI 0.2.21): the
   // swatch IS the control, no field chrome, sized like an IconButton of
   // the same size — so there is nothing to strip here.
+
+  // The live preview: one frame, the draft's tokens inline on it, a
+  // plugin's front end inside. The frame paints the page ground and
+  // text colour itself so bg/fg edits show even where the content draws
+  // nothing of its own.
+  .tangible-appearance-preview {
+    display: flex;
+    flex-direction: column;
+    gap: var(--tui-spacing-sm, 12px);
+    min-width: 0;
+  }
+
+  .tangible-appearance-preview__switcher {
+    align-self: flex-start;
+  }
+
+  .tangible-appearance-preview__frame {
+    padding: var(--tui-spacing-lg, 24px);
+    background: var(--tui-color-bg, #fff);
+    color: var(--tui-color-fg, #111928);
+    border: var(--tui-border-width, 1px) solid var(--tui-color-border, #d1d5db);
+    border-radius: var(--tui-radius-md, 8px);
+    container-type: inline-size;
+    overflow: hidden;
+  }
 
   .tangible-appearance-neutrals {
     display: flex;

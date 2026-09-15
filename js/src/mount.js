@@ -25,7 +25,11 @@ export function mountAppearancePage(options = {}) {
   const reactRoot = createRoot(root);
   reactRoot.render(
     <LxpToastProvider regionLabel={__('Appearance notifications', 'tangible-wp-appearance')}>
-      <AppearancePage initialTheme={boot.theme} docsUrl={boot.docs_url} />
+      <AppearancePage
+        initialTheme={boot.theme}
+        docsUrl={boot.docs_url}
+        previews={Array.isArray(boot.previews) ? boot.previews : []}
+      />
     </LxpToastProvider>
   );
   return reactRoot;

@@ -80,7 +80,7 @@ export function LadderRow({ name, label, draft, onChange, errors }) {
                     alpha={false}
                     showLabel={false}
                     variant="bare"
-                    size="md"
+                    size="sm"
                     labels={{ trigger: rungName }}
                     className="tangible-appearance-shade__field"
                     aria-describedby={error ? errorId : undefined}

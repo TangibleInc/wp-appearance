@@ -5,6 +5,7 @@ import { Accordion, Button, Icon, Notice } from '@tangible/ui';
 import { useSnackbar } from '@tangible/wp-editor-kit/src/components/lxp-toast-provider';
 import { saveTheme } from '../api';
 import { ColorsSection } from './colors-section';
+import { PreviewSection } from './preview-section';
 
 const EMPTY_THEME = { version: 1 };
 
@@ -19,8 +20,9 @@ const EMPTY_THEME = { version: 1 };
  * @param {Object} props
  * @param {Object} [props.initialTheme] the stored theme, preloaded by PHP
  * @param {string} [props.docsUrl]
+ * @param {Array}  [props.previews]     each plugin's preview content, from PreviewRegistry
  */
-export function AppearancePage({ initialTheme, docsUrl }) {
+export function AppearancePage({ initialTheme, docsUrl, previews = [] }) {
   const { toast } = useSnackbar();
   const [saved, setSaved] = useState(() => initialTheme ?? EMPTY_THEME);
   const [draft, setDraft] = useState(saved);
@@ -94,10 +96,18 @@ export function AppearancePage({ initialTheme, docsUrl }) {
 
       <Accordion
         type="multiple"
-        defaultValue={['colors']}
+        defaultValue={['preview', 'colors']}
         variant="card"
         className="tangible-appearance__sections"
       >
+        {previews.length > 0 && (
+          <Accordion.Item value="preview" headingLevel={2} className="tangible-appearance__section">
+            <Accordion.Trigger>{__('Preview', 'tangible-wp-appearance')}</Accordion.Trigger>
+            <Accordion.Panel>
+              <PreviewSection previews={previews} draft={draft} />
+            </Accordion.Panel>
+          </Accordion.Item>
+        )}
         <Accordion.Item value="colors" headingLevel={2} className="tangible-appearance__section">
           <Accordion.Trigger>{__('Colors', 'tangible-wp-appearance')}</Accordion.Trigger>
           <Accordion.Panel>

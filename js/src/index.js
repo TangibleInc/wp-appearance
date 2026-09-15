@@ -23,3 +23,8 @@ export {
   withoutLadder,
 } from './theme-draft';
 export { APPEARANCE_PATH, fetchTheme, saveTheme } from './api';
+export { previewStyle, previewCss } from './preview-style';
+// Plugins whose preview content mounts JavaScript import these BY PATH
+// ('@tangible/wp-appearance/src/preview-event') so a front-end bundle
+// does not pull the panel in; re-exported here for completeness.
+export { PREVIEW_MOUNTED_EVENT, dispatchPreviewMounted, onPreviewMounted } from './preview-event';
