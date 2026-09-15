@@ -11,10 +11,26 @@ export { AppearanceLinkThrough } from './components/link-through';
 // The pure parts, for anything else that wants to reason about a theme.
 export { deriveLadder, RUNGS } from './ladder';
 export { contrastRatio, contrastFailures, CONTRAST_PAIRS } from './contrast';
-export { TUI_DEFAULTS, TUI_VERSION, LADDERS, NEUTRAL_ROLES } from './defaults';
+export {
+  TUI_DEFAULTS,
+  TUI_LAYOUT_DEFAULTS,
+  TUI_VERSION,
+  LADDERS,
+  NEUTRAL_ROLES,
+  RADIUS_STEPS,
+} from './defaults';
 export {
   effectiveColors,
   effectiveLadder,
+  effectiveLayout,
+  LAYOUT_NUMBERS,
+  PILL_STEPS,
+  RADIUS_PRESETS,
+  radiusForPreset,
+  withLayoutNumber,
+  withoutRadius,
+  withRadiusPreset,
+  withRadiusStep,
   withFocusRing,
   withLadderBase,
   withLadderMode,

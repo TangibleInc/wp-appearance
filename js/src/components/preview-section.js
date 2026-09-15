@@ -55,8 +55,8 @@ export function PreviewSection({ previews, draft }) {
       <div className="tangible-appearance-preview">
         {previews.length > 1 && (
           <SegmentedControl
-            variant="outline"
-            size="sm"
+            variant="pill"
+            size="md"
             value={active.id}
             onValueChange={(id) => setActiveId(String(id))}
             aria-label={__('Preview', 'tangible-wp-appearance')}
@@ -70,19 +70,26 @@ export function PreviewSection({ previews, draft }) {
           </SegmentedControl>
         )}
         <style>{css}</style>
-        <div
-          key={active.id}
-          id={frameId}
-          ref={frameRef}
-          className="tui-interface tangible-appearance-preview__frame"
-          // A front-end island: the editor kit's wp-admin theme (control
-          // heights, 13px type, 2px radii, switch metrics…) steps around
-          // anything under this marker, so the frame shows the front end,
-          // not WordPress chrome. See _wp-admin-theme.scss.
-          data-tangible-frontend=""
-          // Server-rendered by the plugin that registered it; see PreviewRegistry.
-          dangerouslySetInnerHTML={{ __html: active.html }}
-        />
+        {/* Two elements on purpose. The outer is the panel's chrome — border,
+            radius, clipping — in the ADMIN's tokens; the inner is the stage,
+            where the draft's tokens apply. One element would paint its own
+            frame with the preview's radius: pick Pill Shaped and the frame
+            itself turns into a pill. */}
+        <div className="tangible-appearance-preview__frame">
+          <div
+            key={active.id}
+            id={frameId}
+            ref={frameRef}
+            className="tui-interface tangible-appearance-preview__stage"
+            // A front-end island: the editor kit's wp-admin theme (control
+            // heights, 13px type, 2px radii, switch metrics…) steps around
+            // anything under this marker, so the stage shows the front end,
+            // not WordPress chrome. See _wp-admin-theme.scss.
+            data-tangible-frontend=""
+            // Server-rendered by the plugin that registered it; see PreviewRegistry.
+            dangerouslySetInnerHTML={{ __html: active.html }}
+          />
+        </div>
       </div>
     </SettingsRow>
   );

@@ -5,6 +5,7 @@ import { Accordion, Button, Icon, Notice } from '@tangible/ui';
 import { useSnackbar } from '@tangible/wp-editor-kit/src/components/lxp-toast-provider';
 import { saveTheme } from '../api';
 import { ColorsSection } from './colors-section';
+import { LayoutSection } from './layout-section';
 import { PreviewSection } from './preview-section';
 
 const EMPTY_THEME = { version: 1 };
@@ -96,7 +97,7 @@ export function AppearancePage({ initialTheme, docsUrl, previews = [] }) {
 
       <Accordion
         type="multiple"
-        defaultValue={['preview', 'colors']}
+        defaultValue={['preview', 'colors', 'layout']}
         variant="card"
         className="tangible-appearance__sections"
       >
@@ -112,6 +113,12 @@ export function AppearancePage({ initialTheme, docsUrl, previews = [] }) {
           <Accordion.Trigger>{__('Colors', 'tangible-wp-appearance')}</Accordion.Trigger>
           <Accordion.Panel>
             <ColorsSection draft={draft} onChange={update} errors={errors} />
+          </Accordion.Panel>
+        </Accordion.Item>
+        <Accordion.Item value="layout" headingLevel={2} className="tangible-appearance__section">
+          <Accordion.Trigger>{__('Layout and Typography', 'tangible-wp-appearance')}</Accordion.Trigger>
+          <Accordion.Panel>
+            <LayoutSection draft={draft} onChange={update} errors={errors} />
           </Accordion.Panel>
         </Accordion.Item>
       </Accordion>

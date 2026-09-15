@@ -1,6 +1,6 @@
 import { useId } from '@wordpress/element';
-import { __, sprintf } from '@wordpress/i18n';
-import { ColorField, IconButton } from '@tangible/ui';
+import { ColorField } from '@tangible/ui';
+import { ResetButton } from './reset-button';
 
 /**
  * One colour token: its label with the reset control beside it, and the
@@ -27,17 +27,7 @@ export function ColorControl({ label, value, overridden, onChange, onReset, alph
         <label htmlFor={fieldId} className="tangible-appearance-control__label">
           {label}
         </label>
-        <IconButton
-          icon="system/arrow-counterclockwise"
-          /* translators: %s: a colour token's name, e.g. "Primary" */
-          label={sprintf(__('Reset %s to default', 'tangible-wp-appearance'), label)}
-          showTooltip
-          size="sm"
-          variant="ghost"
-          disabled={!overridden}
-          onClick={onReset}
-          className="tangible-appearance-control__reset"
-        />
+        <ResetButton label={label} overridden={overridden} onReset={onReset} />
       </div>
       <ColorField
         id={fieldId}

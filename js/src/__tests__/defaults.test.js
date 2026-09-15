@@ -1,4 +1,11 @@
-import { LADDERS, NEUTRAL_ROLES, TUI_DEFAULTS, TUI_VERSION } from '../defaults';
+import {
+  LADDERS,
+  NEUTRAL_ROLES,
+  RADIUS_STEPS,
+  TUI_DEFAULTS,
+  TUI_LAYOUT_DEFAULTS,
+  TUI_VERSION,
+} from '../defaults';
 import { RUNGS } from '../ladder';
 
 describe('TUI_DEFAULTS', () => {
@@ -20,6 +27,14 @@ describe('TUI_DEFAULTS', () => {
     expect(TUI_DEFAULTS.neutral.bg_surface).toBe('#fafafa');
     expect(TUI_DEFAULTS.neutral.bg_overlay).toBe('#00000080');
     expect(TUI_DEFAULTS.focus_ring).toBe('#2563eb');
+  });
+
+  it('reads the scale defaults the emitter’s layout tokens override', () => {
+    expect(TUI_LAYOUT_DEFAULTS.spacing_base).toBe(4);
+    expect(TUI_LAYOUT_DEFAULTS.base_font_size).toBe(16);
+    expect(TUI_LAYOUT_DEFAULTS.border_width).toBe(1);
+    expect(TUI_LAYOUT_DEFAULTS.border_width_bold).toBe(2);
+    expect(RADIUS_STEPS.map((step) => TUI_LAYOUT_DEFAULTS.radius[step])).toEqual([2, 4, 8, 12, 16]);
   });
 
   it('knows which TUI it read', () => {

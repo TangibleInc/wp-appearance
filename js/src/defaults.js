@@ -94,3 +94,34 @@ export const TUI_DEFAULTS = {
 
 /** The @tangible/ui version the defaults were read from. */
 export const TUI_VERSION = tokens.version;
+
+/**
+ * The scale defaults, from the same file's TUI/Scale collection, in the
+ * stored theme's layout shape: pixel numbers.
+ *
+ * @return {Record<string, number>} cssVar => px
+ */
+function readScaleValues() {
+  const out = {};
+  for (const collection of tokens.collections) {
+    for (const variable of collection.variables) {
+      if (variable.cssVar && variable.type === 'FLOAT') {
+        const value = variable.values.Default ?? Object.values(variable.values)[0];
+        if (typeof value === 'number') out[variable.cssVar] = value;
+      }
+    }
+  }
+  return out;
+}
+
+const scale = readScaleValues();
+
+export const RADIUS_STEPS = ['xs', 'sm', 'md', 'lg', 'xl'];
+
+export const TUI_LAYOUT_DEFAULTS = {
+  spacing_base: scale['--tui-spacing-base'],
+  base_font_size: scale['--tui-typography-size'],
+  border_width: scale['--tui-border-width'],
+  border_width_bold: scale['--tui-border-width-bold'],
+  radius: Object.fromEntries(RADIUS_STEPS.map((step) => [step, scale[`--tui-radius-${step}`]])),
+};
