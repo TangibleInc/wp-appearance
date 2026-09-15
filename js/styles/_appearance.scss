@@ -1,0 +1,241 @@
+// The Appearance settings page — the layout the panel's components assume.
+//
+// Everything visual is TUI's: the controls are TUI components, the type and
+// spacing are TUI tokens. This partial owns only the page geometry the
+// design draws — the 200px label column, the ladder strip, the neutral
+// grid — under `tangible-appearance-*` classes. Include it from a plugin's
+// appearance entry after the kit's wp-admin theme:
+//
+//   @include wp-admin-theme.wp-admin-theme;
+//   @include appearance.appearance-page;
+@mixin appearance-page {
+  .tangible-appearance {
+    display: flex;
+    flex-direction: column;
+    gap: var(--tui-spacing-md, 16px);
+    container-type: inline-size;
+  }
+
+  .tangible-appearance__panel {
+    padding: var(--tui-spacing-lg, 24px);
+    background: var(--tui-color-bg-surface, #fff);
+    border: var(--tui-border-width, 1px) solid var(--tui-color-border, #c3c4c7);
+  }
+
+  .tangible-appearance__intro-title {
+    margin: 0;
+    font-size: var(--tui-typography-size-lg, 1.125rem);
+    font-weight: var(--tui-typography-weight-semibold, 600);
+  }
+
+  .tangible-appearance__intro-text {
+    margin: var(--tui-spacing-xxs, 4px) 0 0;
+    font-size: var(--tui-typography-size-xs, 0.8125rem);
+    color: var(--tui-color-fg-secondary, #50575e);
+  }
+
+  // Accordion cards carry their own border and padding; the trigger is the
+  // section's heading, sized to match the intro panel's title.
+  .tangible-appearance__section .tui-accordion__trigger {
+    font-size: var(--tui-typography-size-lg, 1.125rem);
+    font-weight: var(--tui-typography-weight-semibold, 600);
+  }
+
+  .tangible-appearance-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--tui-spacing-lg, 24px);
+  }
+
+  // The design's row: a fixed 200px label + helper stack, then the controls.
+  .tangible-appearance-row {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    column-gap: var(--tui-spacing-lg, 24px);
+    row-gap: var(--tui-spacing-sm, 12px);
+    align-items: start;
+  }
+
+  .tangible-appearance-row__title {
+    margin: 0;
+    font-size: var(--tui-typography-size-xs, 0.8125rem);
+    font-weight: var(--tui-typography-weight-semibold, 600);
+    line-height: var(--tui-typography-line-height, 1.4);
+  }
+
+  .tangible-appearance-row__description {
+    margin: var(--tui-spacing-xxs, 4px) 0 0;
+    font-size: var(--tui-typography-size-xxs, 0.75rem);
+    line-height: var(--tui-typography-line-height, 1.4);
+    color: var(--tui-color-fg-muted, #6b7280);
+  }
+
+  .tangible-appearance-row__content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--tui-spacing-lg, 24px);
+    min-width: 0;
+  }
+
+  // One token: label + reset on a line, the field below.
+  .tangible-appearance-control {
+    display: flex;
+    flex-direction: column;
+    gap: var(--tui-spacing-xs, 8px);
+    inline-size: 168px;
+  }
+
+  .tangible-appearance-control__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--tui-spacing-xs, 8px);
+    min-block-size: 20px;
+  }
+
+  .tangible-appearance-control__label {
+    font-size: var(--tui-typography-size-xs, 0.8125rem);
+    font-weight: var(--tui-typography-weight-medium, 500);
+    color: var(--tui-color-fg, #1d2327);
+  }
+
+  .tangible-appearance-control__reset {
+    // Keep the head's height at one line: the 32px target overhangs it
+    // rather than growing it.
+    margin-block: -6px;
+  }
+
+  .tangible-appearance-control__field {
+    inline-size: 100%;
+  }
+
+  .tangible-appearance-control__error {
+    margin: 0;
+    font-size: var(--tui-typography-size-xxs, 0.75rem);
+    color: var(--tui-theme-danger-base, #d63638);
+  }
+
+  // A ladder: the base control at 168px, then the shades strip.
+  .tangible-appearance-ladder {
+    display: grid;
+    grid-template-columns: 168px minmax(0, 1fr);
+    column-gap: var(--tui-spacing-xl, 48px);
+    align-items: start;
+  }
+
+  .tangible-appearance-ladder__shades {
+    display: flex;
+    flex-direction: column;
+    gap: var(--tui-spacing-xs, 8px);
+    min-width: 0;
+  }
+
+  .tangible-appearance-ladder__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--tui-spacing-sm, 12px);
+    min-block-size: 20px;
+  }
+
+  .tangible-appearance-shades {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    block-size: 48px;
+    overflow: hidden;
+    border-radius: var(--tui-radius-sm, 4px);
+  }
+
+  .tangible-appearance-shade {
+    position: relative;
+    display: grid;
+    place-items: center;
+    margin: 0;
+    background: var(--tangible-appearance-shade);
+    // The mark and the swatch-only field both read against the shade
+    // itself, so their colour is whichever of black or white the shade
+    // needs; TUI's swatch component handles the field, this handles the mark.
+    color: var(--tui-color-fg-on-accent, #fff);
+  }
+
+  // Light rungs need a dark mark. The three tints are always the light end
+  // of a ladder — that is what a tint is — so this is a structural rule,
+  // not a guess about any one palette.
+  .tangible-appearance-shade.is-rung-soft,
+  .tangible-appearance-shade.is-rung-subtle,
+  .tangible-appearance-shade.is-rung-subtlest {
+    color: var(--tui-color-fg, #111928);
+  }
+
+  .tangible-appearance-shade__mark {
+    display: grid;
+    place-items: center;
+    inline-size: 26px;
+    block-size: 26px;
+    border-radius: 50%;
+    background: currentColor;
+
+    // The check itself in the shade's colour, cut out of the disc.
+    svg {
+      color: var(--tangible-appearance-shade);
+    }
+  }
+
+  // Custom-mode tiles are ColorField variant="bare" (TUI 0.2.21): the
+  // swatch IS the control, no field chrome, sized like an IconButton of
+  // the same size — so there is nothing to strip here.
+
+  .tangible-appearance-neutrals {
+    display: flex;
+    flex-direction: column;
+    gap: var(--tui-spacing-md, 16px);
+  }
+
+  .tangible-appearance-neutrals__group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--tui-spacing-md, 16px);
+  }
+
+  .tangible-appearance-contrast__list {
+    margin: 0;
+    padding-inline-start: 1.25em;
+  }
+
+  .tangible-appearance__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--tui-spacing-sm, 12px);
+  }
+
+  .tangible-appearance-link-through {
+    display: flex;
+    flex-direction: column;
+    gap: var(--tui-spacing-sm, 12px);
+    max-inline-size: 60ch;
+  }
+
+  .tangible-appearance-link-through__title {
+    margin: 0;
+    font-size: var(--tui-typography-size-lg, 1.125rem);
+    font-weight: var(--tui-typography-weight-semibold, 600);
+  }
+
+  .tangible-appearance-link-through__text {
+    margin: 0;
+    font-size: var(--tui-typography-size-xs, 0.8125rem);
+    color: var(--tui-color-fg-secondary, #50575e);
+  }
+
+  // Narrow: the label column stacks above the controls, ladders stack the
+  // strip under the base control.
+  @container (max-width: 900px) {
+    .tangible-appearance-row,
+    .tangible-appearance-ladder {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}

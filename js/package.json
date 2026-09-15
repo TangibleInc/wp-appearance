@@ -1,0 +1,26 @@
+{
+  "name": "@tangible/wp-appearance",
+  "description": "The Tangible Appearance settings panel: one site-wide TUI theme for every Tangible plugin, edited as sparse token overrides.",
+  "version": "0.1.0",
+  "author": "Team Tangible",
+  "license": "GPL-2.0-only",
+  "main": "src/index.js",
+  "scripts": {
+    "lint:js": "wp-scripts lint-js src/ --ext .js",
+    "test": "wp-scripts test-unit-js --config jest.config.js"
+  },
+  "files": [
+    "src",
+    "styles",
+    "README.md"
+  ],
+  "peerDependencies": {
+    "@tangible/ui": "catalog:",
+    "@tangible/wp-editor-kit": "workspace:*"
+  },
+  "devDependencies": {
+    "@tangible/ui": "catalog:",
+    "@tangible/wp-editor-kit": "workspace:*",
+    "@wordpress/scripts": "^30.27.0"
+  }
+}

@@ -1,0 +1,25 @@
+// @tangible/wp-appearance — the Tangible Appearance settings panel.
+//
+// Consumed as source and bundled by each plugin's webpack into its own
+// `build/tangible-appearance.*`, which the plugin offers to the PHP package
+// (Tangible\WP\Appearance\PanelBundle) at boot.
+
+export { mountAppearancePage } from './mount';
+export { AppearancePage } from './components/appearance-page';
+export { AppearanceLinkThrough } from './components/link-through';
+
+// The pure parts, for anything else that wants to reason about a theme.
+export { deriveLadder, RUNGS } from './ladder';
+export { contrastRatio, contrastFailures, CONTRAST_PAIRS } from './contrast';
+export { TUI_DEFAULTS, TUI_VERSION, LADDERS, NEUTRAL_ROLES } from './defaults';
+export {
+  effectiveColors,
+  effectiveLadder,
+  withFocusRing,
+  withLadderBase,
+  withLadderMode,
+  withLadderRung,
+  withNeutral,
+  withoutLadder,
+} from './theme-draft';
+export { APPEARANCE_PATH, fetchTheme, saveTheme } from './api';
