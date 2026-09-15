@@ -13,9 +13,7 @@ const defaultConfig = require('@wordpress/scripts/config/jest-unit.config');
 //   only, which jest does not follow, so they are mapped to their files.
 // - TUI ships ESM, so it must not be excluded from the babel transform.
 // Resolved through an exported file: TUI's exports map hides package.json.
-const tui = path.dirname(
-  require.resolve('@tangible/ui/figma-tokens.json', { paths: [__dirname] })
-);
+const tui = path.dirname(require.resolve('@tangible/ui/figma-tokens.json', { paths: [__dirname] }));
 
 module.exports = {
   ...defaultConfig,

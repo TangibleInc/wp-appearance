@@ -17,7 +17,15 @@ import { ResetButton } from './reset-button';
  * @param {boolean}  [props.alpha]    offer an alpha channel (the overlay)
  * @param {string}   [props.error]    a validation message from the server
  */
-export function ColorControl({ label, value, overridden, onChange, onReset, alpha = false, error }) {
+export function ColorControl({
+  label,
+  value,
+  overridden,
+  onChange,
+  onReset,
+  alpha = false,
+  error,
+}) {
   const fieldId = useId();
   const errorId = useId();
 

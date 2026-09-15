@@ -13,7 +13,9 @@ import { Button } from '@tangible/ui';
 export function AppearanceLinkThrough({ href, pluginName }) {
   return (
     <div className="tangible-appearance-link-through">
-      <h2 className="tangible-appearance-link-through__title">{__('Appearance', 'tangible-wp-appearance')}</h2>
+      <h2 className="tangible-appearance-link-through__title">
+        {__('Appearance', 'tangible-wp-appearance')}
+      </h2>
       <p className="tangible-appearance-link-through__text">
         {sprintf(
           /* translators: %s: the host plugin's name */

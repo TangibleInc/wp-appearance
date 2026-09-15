@@ -90,7 +90,10 @@ describe('previewStyle', () => {
   });
 
   it('ignores a layout value that is not a number', () => {
-    const style = previewStyle({ version: 1, layout: { spacing_base: '5; } body {', radius: { xs: 'no' } } });
+    const style = previewStyle({
+      version: 1,
+      layout: { spacing_base: '5; } body {', radius: { xs: 'no' } },
+    });
     expect(style['--tui-spacing-base']).toBeUndefined();
     expect(style['--tui-radius-xs']).toBeUndefined();
   });

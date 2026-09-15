@@ -1,4 +1,10 @@
-import { createInterpolateElement, useCallback, useEffect, useMemo, useState } from '@wordpress/element';
+import {
+  createInterpolateElement,
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+} from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import { Accordion, Button, Icon, Notice } from '@tangible/ui';
 // By path — see mount.js for why not the kit's index.
@@ -60,9 +66,16 @@ export function AppearancePage({ initialTheme, docsUrl, previews = [] }) {
       const fieldErrors = error?.data?.errors;
       if (fieldErrors && typeof fieldErrors === 'object') {
         setErrors(fieldErrors);
-        setFailure(__('Some values could not be saved. Check the highlighted fields.', 'tangible-wp-appearance'));
+        setFailure(
+          __(
+            'Some values could not be saved. Check the highlighted fields.',
+            'tangible-wp-appearance'
+          )
+        );
       } else {
-        setFailure(error?.message || __('The appearance could not be saved.', 'tangible-wp-appearance'));
+        setFailure(
+          error?.message || __('The appearance could not be saved.', 'tangible-wp-appearance')
+        );
       }
     } finally {
       setSaving(false);
@@ -88,7 +101,10 @@ export function AppearancePage({ initialTheme, docsUrl, previews = [] }) {
           )}{' '}
           {docsUrl &&
             createInterpolateElement(
-              __('For more information on these settings, <a>see our documentation.</a>', 'tangible-wp-appearance'),
+              __(
+                'For more information on these settings, <a>see our documentation.</a>',
+                'tangible-wp-appearance'
+              ),
               // eslint-disable-next-line jsx-a11y/anchor-has-content
               { a: <a href={docsUrl} /> }
             )}
@@ -116,7 +132,9 @@ export function AppearancePage({ initialTheme, docsUrl, previews = [] }) {
           </Accordion.Panel>
         </Accordion.Item>
         <Accordion.Item value="layout" headingLevel={2} className="tangible-appearance__section">
-          <Accordion.Trigger>{__('Layout and Typography', 'tangible-wp-appearance')}</Accordion.Trigger>
+          <Accordion.Trigger>
+            {__('Layout and Typography', 'tangible-wp-appearance')}
+          </Accordion.Trigger>
           <Accordion.Panel>
             <LayoutSection draft={draft} onChange={update} errors={errors} />
           </Accordion.Panel>
@@ -124,14 +142,21 @@ export function AppearancePage({ initialTheme, docsUrl, previews = [] }) {
       </Accordion>
 
       {failure && (
-        <Notice theme="danger" size="sm" announce="assertive" className="tangible-appearance__failure">
+        <Notice
+          theme="danger"
+          size="sm"
+          announce="assertive"
+          className="tangible-appearance__failure"
+        >
           <Notice.Head icon={<Icon name="system/alert-circle-fill" size="md" />} title={failure} />
         </Notice>
       )}
 
       <div className="tangible-appearance__actions">
         <Button theme="primary" onClick={handleSave} disabled={!dirty || saving}>
-          {saving ? __('Saving…', 'tangible-wp-appearance') : __('Save Settings', 'tangible-wp-appearance')}
+          {saving
+            ? __('Saving…', 'tangible-wp-appearance')
+            : __('Save Settings', 'tangible-wp-appearance')}
         </Button>
         {dirty && !saving && (
           <Button variant="ghost" onClick={handleDiscard}>

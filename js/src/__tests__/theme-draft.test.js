@@ -81,7 +81,12 @@ describe('ladders', () => {
   });
 
   it('back to derived re-derives from the base, or clears when there never was one', () => {
-    const custom = withLadderRung(withLadderBase(EMPTY, 'primary', '#7c3aed'), 'primary', 'soft', '#ff00ff');
+    const custom = withLadderRung(
+      withLadderBase(EMPTY, 'primary', '#7c3aed'),
+      'primary',
+      'soft',
+      '#ff00ff'
+    );
     const derived = withLadderMode(custom, 'primary', 'derived');
     expect(derived.colors.primary.mode).toBe('derived');
     expect(derived.colors.primary.ladder.soft).not.toBe('#ff00ff');
@@ -95,7 +100,10 @@ describe('ladders', () => {
   });
 
   it('completes a hand-assembled custom ladder from the defaults for display', () => {
-    const theme = { version: 1, colors: { danger: { mode: 'custom', ladder: { base: '#ff0000' } } } };
+    const theme = {
+      version: 1,
+      colors: { danger: { mode: 'custom', ladder: { base: '#ff0000' } } },
+    };
     const ladder = effectiveLadder(theme, 'danger');
     expect(ladder.rungs.base).toBe('#ff0000');
     expect(ladder.rungs.subtlest).toBe('#fce3e5');

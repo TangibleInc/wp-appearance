@@ -55,7 +55,8 @@ function readLightValues() {
 
   const resolve = (variable, mode, depth = 0) => {
     if (!variable || depth > 8) return null;
-    const value = variable.values[mode] ?? variable.values.Default ?? Object.values(variable.values)[0];
+    const value =
+      variable.values[mode] ?? variable.values.Default ?? Object.values(variable.values)[0];
     if (!value) return null;
     if (value.hex) return value.hex.toLowerCase();
     if (value.alias) return resolve(byName.get(value.alias), mode, depth + 1);

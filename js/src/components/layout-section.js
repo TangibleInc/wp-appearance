@@ -31,7 +31,10 @@ const DENSITY_STOPS = [
 const ROUNDED_STOPS = [4, 6, 8, 12, 16];
 
 const nearestStop = (stops, value) =>
-  stops.reduce((best, stop, index) => (Math.abs(stop - value) < Math.abs(stops[best] - value) ? index : best), 0);
+  stops.reduce(
+    (best, stop, index) => (Math.abs(stop - value) < Math.abs(stops[best] - value) ? index : best),
+    0
+  );
 
 /**
  * @param {Object}   props
@@ -109,10 +112,7 @@ export function LayoutSection({ draft, onChange, errors }) {
           />
           <div className="tangible-appearance-scale__labels" aria-hidden="true">
             {DENSITY_STOPS.map((stop, index) => (
-              <span
-                key={stop.value}
-                className={index === densityIndex ? 'is-current' : undefined}
-              >
+              <span key={stop.value} className={index === densityIndex ? 'is-current' : undefined}>
                 {stop.label()}
               </span>
             ))}
@@ -138,9 +138,7 @@ export function LayoutSection({ draft, onChange, errors }) {
             <ResetButton
               label={__('Base font size', 'tangible-wp-appearance')}
               overridden={layout.overridden.base_font_size}
-              onReset={() =>
-                onChange((theme) => withLayoutNumber(theme, 'base_font_size', null))
-              }
+              onReset={() => onChange((theme) => withLayoutNumber(theme, 'base_font_size', null))}
             />
           </div>
           <PxInput
@@ -172,7 +170,11 @@ export function LayoutSection({ draft, onChange, errors }) {
               overridden={layout.overridden.border_width || layout.overridden.border_width_bold}
               onReset={() =>
                 onChange((theme) =>
-                  withLayoutNumber(withLayoutNumber(theme, 'border_width', null), 'border_width_bold', null)
+                  withLayoutNumber(
+                    withLayoutNumber(theme, 'border_width', null),
+                    'border_width_bold',
+                    null
+                  )
                 )
               }
             />
@@ -224,9 +226,7 @@ export function LayoutSection({ draft, onChange, errors }) {
             variant="pill"
             size="md"
             value={layout.radius_preset}
-            onValueChange={(preset) =>
-              onChange((theme) => withRadiusPreset(theme, String(preset)))
-            }
+            onValueChange={(preset) => onChange((theme) => withRadiusPreset(theme, String(preset)))}
             aria-labelledby={styleId}
           >
             {RADIUS_PRESETS.map((preset) => (

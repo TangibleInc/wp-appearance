@@ -17,7 +17,9 @@ import { AppearancePage } from './components/appearance-page';
  */
 export function mountAppearancePage(options = {}) {
   const boot = window.tangibleAppearance ?? {};
-  const root = document.getElementById(options.rootId ?? boot.root_id ?? 'tangible-appearance-root');
+  const root = document.getElementById(
+    options.rootId ?? boot.root_id ?? 'tangible-appearance-root'
+  );
   if (!root) {
     return null;
   }

@@ -1,5 +1,11 @@
 import { deriveLadder, isCompleteLadder, RUNGS } from './ladder';
-import { LADDERS, NEUTRAL_ROLES, RADIUS_STEPS, TUI_DEFAULTS, TUI_LAYOUT_DEFAULTS } from './defaults';
+import {
+  LADDERS,
+  NEUTRAL_ROLES,
+  RADIUS_STEPS,
+  TUI_DEFAULTS,
+  TUI_LAYOUT_DEFAULTS,
+} from './defaults';
 
 /**
  * The draft theme is the stored theme's sparse shape, edited immutably.
@@ -198,7 +204,9 @@ export function withNeutral(theme, role, hex) {
  * @return {Object} the updated theme
  */
 export function withFocusRing(theme, hex) {
-  return hex === null ? unsetAt(theme, ['colors', 'focus_ring']) : setAt(theme, ['colors', 'focus_ring'], hex);
+  return hex === null
+    ? unsetAt(theme, ['colors', 'focus_ring'])
+    : setAt(theme, ['colors', 'focus_ring'], hex);
 }
 
 /**
@@ -236,7 +244,12 @@ export function hasCompleteStoredLadder(theme, name) {
 // ---------------------------------------------------------------------------
 
 /** The four single-number layout keys, in the panel's order. */
-export const LAYOUT_NUMBERS = ['spacing_base', 'base_font_size', 'border_width', 'border_width_bold'];
+export const LAYOUT_NUMBERS = [
+  'spacing_base',
+  'base_font_size',
+  'border_width',
+  'border_width_bold',
+];
 
 export const RADIUS_PRESETS = ['squared', 'rounded', 'pill', 'custom'];
 

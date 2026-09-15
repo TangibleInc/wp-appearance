@@ -18,7 +18,16 @@ import { TextInput } from '@tangible/ui';
  * @param {string}   [props.error]
  * @param {boolean}  [props.hideLabel] keep the label for AT only (grouped fields)
  */
-export function PxInput({ label, value, onChange, min = 0, max = 9999, step = 1, error, hideLabel }) {
+export function PxInput({
+  label,
+  value,
+  onChange,
+  min = 0,
+  max = 9999,
+  step = 1,
+  error,
+  hideLabel,
+}) {
   const id = useId();
   const errorId = useId();
   const [text, setText] = useState(String(value));
@@ -45,9 +54,7 @@ export function PxInput({ label, value, onChange, min = 0, max = 9999, step = 1,
     <div className="tangible-appearance-px">
       <label
         htmlFor={id}
-        className={
-          hideLabel ? 'screen-reader-text' : 'tangible-appearance-control__label'
-        }
+        className={hideLabel ? 'screen-reader-text' : 'tangible-appearance-control__label'}
       >
         {label}
       </label>

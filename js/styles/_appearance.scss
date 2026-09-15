@@ -180,8 +180,8 @@
   .tangible-appearance-shade__mark {
     display: grid;
     place-items: center;
-    inline-size: var(--tui-control-height-sm,1.5rem);
-    block-size: var(--tui-control-height-sm,1.5rem);
+    inline-size: var(--tui-control-height-sm, 1.5rem);
+    block-size: var(--tui-control-height-sm, 1.5rem);
     border-radius: 50%;
     background: currentColor;
 
