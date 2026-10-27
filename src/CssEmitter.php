@@ -91,6 +91,26 @@ final class CssEmitter {
     }
 
     /**
+     * The light theme as bare declarations — colour deltas and layout
+     * deltas in one property => value map, no selector.
+     *
+     * For a surface that is not a `.tui-interface`: the WordPress login
+     * page is core's markup with no TUI root, so the interface selectors
+     * css() writes would match nothing there. The login plugin prints
+     * these at `body.login` instead, in the same token vocabulary, so the
+     * site's one theme reaches that page too. Dark deltas are not included:
+     * a page that has no TUI root has no `data-theme` either.
+     *
+     * @param array<string, mixed> $theme a stored theme (Appearance::load())
+     *
+     * @return array<string, string> property => value
+     */
+    public static function declarations(array $theme): array {
+        return self::colorDeclarations($theme['colors'] ?? [])
+            + self::layoutDeclarations($theme['layout'] ?? []);
+    }
+
+    /**
      * @param array<string, mixed> $colors
      *
      * @return array<string, string> property => value

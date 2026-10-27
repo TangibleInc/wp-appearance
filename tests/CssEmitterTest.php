@@ -171,4 +171,33 @@ final class CssEmitterTest extends TestCase {
 
         CssEmitter::css(['version' => 1, 'colors' => ['focus_ring' => '#000']], 'x"] body { display:none } [x="');
     }
+
+    /**
+     * A surface with no TUI root (the WordPress login page) reads the same
+     * theme through the same token names, printed by its own plugin at its
+     * own selector. Light and layout deltas only, in one map.
+     */
+    public function testDeclarationsAreTheLightThemeWithoutASelector(): void {
+        $this->assertSame([], CssEmitter::declarations(['version' => 1]));
+
+        $declarations = CssEmitter::declarations(['version' => 1,
+            'colors' => [
+                'primary' => ['mode' => 'derived', 'base' => '#2942d1', 'ladder' => ['base' => '#2942d1', 'strong' => '#1d35b4']],
+                'neutral' => ['fg' => '#111928'],
+                'focus_ring' => '#2563eb',
+            ],
+            'colors_dark' => ['neutral' => ['fg' => '#ffffff']],
+            'layout' => ['spacing_base' => 5, 'base_font_size' => 18, 'radius' => ['md' => 8]],
+        ]);
+
+        $this->assertSame([
+            '--tui-theme-primary-strong' => '#1d35b4',
+            '--tui-theme-primary-base' => '#2942d1',
+            '--tui-color-fg' => '#111928',
+            '--tui-focus-ring-color' => '#2563eb',
+            '--tui-spacing-base' => '5px',
+            '--tui-typography-size-multiplier' => 'calc(18px / 16)',
+            '--tui-radius-md' => '8px',
+        ], $declarations);
+    }
 }
