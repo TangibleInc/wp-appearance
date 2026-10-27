@@ -7,6 +7,14 @@
 export { mountAppearancePage } from './mount';
 export { AppearancePage } from './components/appearance-page';
 export { AppearanceLinkThrough } from './components/link-through';
+// The settings-row primitives, for a plugin's own settings page that wants
+// to read as this one: the label-column row, the pixel field, the per-row
+// reset and the colour control. Include styles/appearance's mixin for
+// their geometry.
+export { SettingsRow } from './components/settings-row';
+export { PxInput } from './components/px-input';
+export { ResetButton } from './components/reset-button';
+export { ColorControl } from './components/color-control';
 
 // The pure parts, for anything else that wants to reason about a theme.
 export { deriveLadder, RUNGS } from './ladder';

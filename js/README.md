@@ -42,3 +42,8 @@ document.addEventListener('DOMContentLoaded', () => mountAppearancePage());
 
 `AppearanceLinkThrough` — the short panel each plugin's own settings page
 shows on its Appearance tab, pointing at the canonical page.
+
+`SettingsRow`, `PxInput`, `ResetButton`, `ColorControl` — the panel's own
+settings-row primitives, for a plugin settings page that should read as this
+one (tangible-login-styles is the first). Include `appearance.appearance-page`
+in that page's stylesheet for their geometry.
