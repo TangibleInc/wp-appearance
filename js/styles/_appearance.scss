@@ -163,8 +163,11 @@
     .tangible-appearance-shade__field {
       border-radius: var(--tui-radius-full, 9999px);
     }
-    .tui-color-field__swatch {
-      border-color: var(--_swatch-icon) !important;
+    .tui-color-field__swatch[data-contrast-tone='light'] {
+      --tui-color-field-swatch-border: var(--tui-border-width, 1px) solid #fff;
+    }
+    .tui-color-field__swatch[data-contrast-tone='dark'] {
+      --tui-color-field-swatch-border: var(--tui-border-width, 1px) solid #000;
     }
   }
 
