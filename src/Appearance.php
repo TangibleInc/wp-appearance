@@ -153,6 +153,7 @@ final class Appearance {
         }
 
         if ([] !== $errors) {
+            // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- field errors for the caller to handle; the REST controller (AppearanceRestController) sends them as JSON.
             throw new InvalidAppearance($errors);
         }
 

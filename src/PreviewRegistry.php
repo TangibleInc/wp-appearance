@@ -48,7 +48,7 @@ final class PreviewRegistry {
      * @return list<array{id: string, label: string, html: string}>
      */
     public static function collect(): array {
-        $registered = apply_filters(self::FILTER, []);
+        $registered = apply_filters(self::FILTER, []); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- a class constant, tangible_appearance_previews, not a dynamic name.
         if (!\is_array($registered)) {
             return [];
         }
@@ -75,8 +75,8 @@ final class PreviewRegistry {
                 $html = ($entry['render'])();
             } catch (\Throwable $e) {
                 _doing_it_wrong(
-                    self::FILTER,
-                    \sprintf('The "%s" appearance preview threw while rendering: %s', $preview['id'], $e->getMessage()),
+                    esc_html(self::FILTER),
+                    esc_html(\sprintf('The "%s" appearance preview threw while rendering: %s', $preview['id'], $e->getMessage())),
                     '',
                 );
                 continue;
@@ -84,8 +84,8 @@ final class PreviewRegistry {
 
             if (!\is_string($html)) {
                 _doing_it_wrong(
-                    self::FILTER,
-                    \sprintf('The "%s" appearance preview\'s render must return a string.', $preview['id']),
+                    esc_html(self::FILTER),
+                    esc_html(\sprintf('The "%s" appearance preview\'s render must return a string.', $preview['id'])),
                     '',
                 );
                 continue;
@@ -117,7 +117,7 @@ final class PreviewRegistry {
 
         if (!$valid) {
             _doing_it_wrong(
-                self::FILTER,
+                esc_html(self::FILTER),
                 'An appearance preview needs an id ([a-z0-9_-]), a label, a callable render and, optionally, a callable enqueue.',
                 '',
             );

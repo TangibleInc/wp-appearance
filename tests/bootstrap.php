@@ -77,6 +77,12 @@ if (!function_exists('_doing_it_wrong')) {
     }
 }
 
+if (!function_exists('esc_html')) {
+    function esc_html(string $text): string {
+        return htmlspecialchars($text, ENT_QUOTES, 'UTF-8');
+    }
+}
+
 if (!function_exists('get_option')) {
     function get_option(string $option, mixed $default = false): mixed {
         return array_key_exists($option, $GLOBALS['__wp_test_options'] ?? [])

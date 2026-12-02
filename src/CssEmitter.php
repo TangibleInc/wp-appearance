@@ -189,6 +189,7 @@ final class CssEmitter {
         }
 
         if (1 !== preg_match('/^[a-z0-9_-]+$/i', $scope)) {
+            // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- a developer error for the calling plugin, never printed to a page.
             throw new \InvalidArgumentException("Theme scope \"{$scope}\" must be [a-z0-9_-]+");
         }
 
