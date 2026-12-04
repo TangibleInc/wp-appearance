@@ -4,23 +4,37 @@
   "version": "0.1.0",
   "author": "Team Tangible",
   "license": "GPL-2.0-only",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TangibleInc/lms-monorepo.git",
+    "directory": "js-packages/wp-appearance"
+  },
   "main": "src/index.js",
   "scripts": {
+    "build": "babel src --out-dir build --copy-files --no-copy-ignored --delete-dir-on-start --ignore 'src/**/__tests__/**' --presets @wordpress/babel-preset-default",
     "lint:js": "wp-scripts lint-js src/ --ext .js",
     "test": "wp-scripts test-unit-js --config jest.config.js"
   },
   "files": [
     "src",
+    "!src/**/__tests__",
     "styles",
     "README.md"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
   "peerDependencies": {
     "@tangible/ui": "catalog:",
-    "@tangible/wp-editor-kit": "workspace:*"
+    "@tangible/wp-editor-kit": "workspace:^",
+    "react": "^18.3.1"
   },
   "devDependencies": {
+    "@babel/cli": "catalog:",
+    "@babel/core": "catalog:",
     "@tangible/ui": "catalog:",
-    "@tangible/wp-editor-kit": "workspace:*",
+    "@tangible/wp-editor-kit": "workspace:^",
+    "@wordpress/babel-preset-default": "catalog:",
     "@wordpress/scripts": "^30.27.0"
   }
 }
