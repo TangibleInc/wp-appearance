@@ -6,9 +6,8 @@ import {
   useState,
 } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
-import { Accordion, Button, Icon, Notice } from '@tangible/ui';
+import { Accordion, Button, Icon, Notice, useToast } from '@tangible/ui';
 // By path — see mount.js for why not the kit's index.
-import { useSnackbar } from '@tangible/wp-editor-kit/src/components/lxp-toast-provider';
 import { saveTheme } from '../api';
 import { ColorsSection } from './colors-section';
 import { LayoutSection } from './layout-section';
@@ -30,7 +29,7 @@ const EMPTY_THEME = { version: 1 };
  * @param {Array}  [props.previews]     each plugin's preview content, from PreviewRegistry
  */
 export function AppearancePage({ initialTheme, docsUrl, previews = [] }) {
-  const { toast } = useSnackbar();
+  const { toast } = useToast();
   const [saved, setSaved] = useState(() => initialTheme ?? EMPTY_THEME);
   const [draft, setDraft] = useState(saved);
   const [saving, setSaving] = useState(false);

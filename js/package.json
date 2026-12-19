@@ -1,17 +1,16 @@
 {
   "name": "@tangible/wp-appearance",
   "description": "The Tangible Appearance settings panel: one site-wide TUI theme for every Tangible plugin, edited as sparse token overrides.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "author": "Team Tangible",
   "license": "GPL-2.0-only",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/TangibleInc/lms-monorepo.git",
-    "directory": "js-packages/wp-appearance"
+    "url": "git+https://github.com/TangibleInc/wp-appearance.git",
+    "directory": "js"
   },
   "main": "src/index.js",
   "scripts": {
-    "build": "babel src --out-dir build --copy-files --no-copy-ignored --delete-dir-on-start --ignore 'src/**/__tests__/**' --presets @wordpress/babel-preset-default",
     "lint:js": "wp-scripts lint-js src/ --ext .js",
     "test": "wp-scripts test-unit-js --config jest.config.js"
   },
@@ -25,16 +24,11 @@
     "access": "public"
   },
   "peerDependencies": {
-    "@tangible/ui": "catalog:",
-    "@tangible/wp-editor-kit": "workspace:^",
-    "react": "^18.3.1"
+    "@tangible/ui": "^0.3.8",
+    "react": "^18.3.1 || ^19.0.0"
   },
   "devDependencies": {
-    "@babel/cli": "catalog:",
-    "@babel/core": "catalog:",
-    "@tangible/ui": "catalog:",
-    "@tangible/wp-editor-kit": "workspace:^",
-    "@wordpress/babel-preset-default": "catalog:",
+    "@tangible/ui": "^0.3.8",
     "@wordpress/scripts": "^30.27.0"
   }
 }

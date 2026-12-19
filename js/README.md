@@ -4,6 +4,13 @@ The Tangible Appearance settings panel: one site-wide TUI theme for every
 Tangible plugin, edited as sparse token overrides and stored by the
 `tangible/wp-appearance` PHP package (`tangible/v1/appearance`).
 
+```sh
+npm install @tangible/wp-appearance
+```
+
+This repository holds both halves: the PHP package at the root (Composer, `tangible/wp-appearance`)
+and this JS package in `js/` (npm). They used to live in lms-monorepo.
+
 Consumed as source. Each plugin compiles the panel into its own
 `build/tangible-appearance.*` bundle and offers it to the PHP package, which
 arbitrates between plugins' builds (newest package version wins) and enqueues
@@ -19,10 +26,10 @@ document.addEventListener('DOMContentLoaded', () => mountAppearancePage());
 
 ```scss
 // plugins/<plugin>/client/apps/appearance/appearance.scss
-@use '@tangible/wp-editor-kit/styles/wp-admin-theme';
+@use '@tangible/ui/styles/themes/wp-admin';
 @use '@tangible/wp-appearance/styles/appearance';
 
-@include wp-admin-theme.wp-admin-theme;
+@include wp-admin.wp-admin-theme;
 @include appearance.appearance-page;
 ```
 
@@ -47,3 +54,10 @@ shows on its Appearance tab, pointing at the canonical page.
 settings-row primitives, for a plugin settings page that should read as this
 one (tangible-login-styles is the first). Include `appearance.appearance-page`
 in that page's stylesheet for their geometry.
+
+## Releasing
+
+Bump `version` in `js/package.json`, merge, then tag and push: `git tag v0.2.1 && git push --tags`.
+`.github/workflows/publish.yml` publishes `js/` to npm through npm trusted publishing (OIDC): no
+token; npmjs.com names this repository and that workflow as the package's trusted publisher. The
+`v` tags are the npm package's; the PHP package's versions are the bare `x.y.z` tags Packagist reads.

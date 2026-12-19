@@ -4,9 +4,9 @@
 // spacing are TUI tokens. This partial owns only the page geometry the
 // design draws — the 200px label column, the ladder strip, the neutral
 // grid — under `tangible-appearance-*` classes. Include it from a plugin's
-// appearance entry after the kit's wp-admin theme:
+// appearance entry after TUI's WordPress admin theme:
 //
-//   @include wp-admin-theme.wp-admin-theme;
+//   @include wp-admin.wp-admin-theme;
 //   @include appearance.appearance-page;
 @mixin appearance-page {
   .tangible-appearance {

@@ -1,9 +1,6 @@
 import { createRoot } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
-// By path, not from the kit's index: the index re-exports the block-editor
-// island utilities too, and their @wordpress/* imports would land on this
-// bundle's dependency list — the whole block editor, for a settings page.
-import { LxpToastProvider } from '@tangible/wp-editor-kit/src/components/lxp-toast-provider';
+import { ToastProvider } from '@tangible/ui';
 import { AppearancePage } from './components/appearance-page';
 
 /**
@@ -25,14 +22,17 @@ export function mountAppearancePage(options = {}) {
   }
 
   const reactRoot = createRoot(root);
+  // TUI's toasts, which its WordPress admin theme draws as admin snackbars: at
+  // the bottom, as WordPress puts its own, staying 8s so a "saved" survives a
+  // glance away.
   reactRoot.render(
-    <LxpToastProvider regionLabel={__('Appearance notifications', 'tangible-wp-appearance')}>
+    <ToastProvider placement="bottom" duration={8000} regionLabel={__('Appearance notifications', 'tangible-wp-appearance')}>
       <AppearancePage
         initialTheme={boot.theme}
         docsUrl={boot.docs_url}
         previews={Array.isArray(boot.previews) ? boot.previews : []}
       />
-    </LxpToastProvider>
+    </ToastProvider>
   );
   return reactRoot;
 }

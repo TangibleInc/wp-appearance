@@ -1,0 +1,48 @@
+name: Publish NPM package
+
+# Publishes js/ (@tangible/wp-appearance) to npm on a v* tag. npmjs.com names this repository and
+# this workflow file as the package's trusted publisher, and the job proves who it is with GitHub's
+# OIDC token: no token secret. Renaming this file breaks publishing until the trusted publisher is
+# updated.
+#
+# Node 24 or later (npm >= 11.5.1): older npm doesn't speak OIDC and fails with ENEEDAUTH.
+# No registry-url in setup-node: its .npmrc placeholder token stops npm falling through to OIDC.
+# No --provenance while the repository is private (E422).
+
+permissions:
+  contents: read
+  id-token: write
+
+on:
+  push:
+    tags: ['v*']
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: js
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: js/package-lock.json
+
+      - name: Check the tag matches package.json
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          if [ "v$VERSION" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match js/package.json ($VERSION). Bump the version in a PR before tagging."
+            exit 1
+          fi
+
+      - run: npm ci
+      - run: npm test
+
+      # Shipped as source: nothing to build.
+      - name: Publish
+        run: npm publish --access public
