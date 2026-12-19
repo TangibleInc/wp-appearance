@@ -7,7 +7,8 @@ name: Publish NPM package
 #
 # Node 24 or later (npm >= 11.5.1): older npm doesn't speak OIDC and fails with ENEEDAUTH.
 # No registry-url in setup-node: its .npmrc placeholder token stops npm falling through to OIDC.
-# No --provenance while the repository is private (E422).
+# --provenance links the published package to this public repository and run (it fails with E422
+# on a private repository).
 
 permissions:
   contents: read
@@ -45,4 +46,4 @@ jobs:
 
       # Shipped as source: nothing to build.
       - name: Publish
-        run: npm publish --access public
+        run: npm publish --access public --provenance
