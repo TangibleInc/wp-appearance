@@ -11,7 +11,7 @@ npm install @tangible/wp-appearance
 This repository holds both halves: the PHP package at the root (Composer, `tangible/wp-appearance`)
 and this JS package in `js/` (npm). They used to live in lms-monorepo.
 
-Consumed as source. Each plugin compiles the panel into its own
+Published with `src/` compiled to plain ES modules (Babel, same file layout). Each plugin bundles the panel into its own
 `build/tangible-appearance.*` bundle and offers it to the PHP package, which
 arbitrates between plugins' builds (newest package version wins) and enqueues
 exactly one on the canonical page, `options-general.php?page=tangible_appearance`.

@@ -44,6 +44,18 @@ jobs:
       - run: npm ci
       - run: npm test
 
-      # Shipped as source: nothing to build.
+      # Consumers' webpack doesn't compile node_modules, so the published src/ is the Babel build
+      # (JSX to plain ES modules) in the same layout: every import path, deep ones included,
+      # resolves the same as from source.
+      - name: Build
+        run: |
+          npm run build
+          rm -rf src
+          mv build src
+          if grep -rqE '^\s*return\s*\(?\s*<[A-Za-z]|=>\s*\(?\s*<[A-Za-z]' src --include='*.js'; then
+            echo "::error::src/ still contains JSX"
+            exit 1
+          fi
+
       - name: Publish
         run: npm publish --access public --provenance

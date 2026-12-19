@@ -11,6 +11,7 @@
   },
   "main": "src/index.js",
   "scripts": {
+    "build": "babel src --out-dir build --copy-files --no-copy-ignored --delete-dir-on-start --ignore 'src/**/__tests__/**' --presets @wordpress/babel-preset-default",
     "lint:js": "wp-scripts lint-js src/ --ext .js",
     "test": "wp-scripts test-unit-js --config jest.config.js"
   },
@@ -28,7 +29,10 @@
     "react": "^18.3.1 || ^19.0.0"
   },
   "devDependencies": {
+    "@babel/cli": "7.29.7",
+    "@babel/core": "7.29.7",
     "@tangible/ui": "^0.3.8",
+    "@wordpress/babel-preset-default": "^8.54.0",
     "@wordpress/scripts": "^30.27.0"
   }
 }
