@@ -25,7 +25,7 @@ export function ContrastNotices({ draft }) {
   return (
     <Notice theme="warning" size="sm" announce="off" className="tangible-appearance-contrast">
       <Notice.Head
-        icon={<Icon name="system/alert-circle-outline" size="md" />}
+        icon={<Icon name="alert-circle" size="md" />}
         title={__('Some colour pairs fall below WCAG AA contrast', 'tangible-wp-appearance')}
       />
       <Notice.Body>

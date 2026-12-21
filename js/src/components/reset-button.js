@@ -15,7 +15,7 @@ import { IconButton } from '@tangible/ui';
 export function ResetButton({ label, overridden, onReset }) {
   return (
     <IconButton
-      icon="system/arrow-counterclockwise"
+      icon="arrow-counterclockwise"
       /* translators: %s: a setting's name, e.g. "Primary" */
       label={sprintf(__('Reset %s to default', 'tangible-wp-appearance'), label)}
       showTooltip

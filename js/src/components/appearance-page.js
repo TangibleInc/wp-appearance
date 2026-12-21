@@ -147,7 +147,7 @@ export function AppearancePage({ initialTheme, docsUrl, previews = [] }) {
           announce="assertive"
           className="tangible-appearance__failure"
         >
-          <Notice.Head icon={<Icon name="system/alert-circle-fill" size="md" />} title={failure} />
+          <Notice.Head icon={<Icon name="alert-circle-solid" size="md" />} title={failure} />
         </Notice>
       )}
 

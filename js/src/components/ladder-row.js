@@ -91,7 +91,7 @@ export function LadderRow({ name, label, draft, onChange, errors }) {
                     {/* The mark is decorative: the sr-only text beside it
                         already says which rung is the base. */}
                     {rung === 'base' && (
-                      <Icon name="system/check" className="tangible-appearance-shade__mark" />
+                      <Icon name="check" className="tangible-appearance-shade__mark" />
                     )}
                     <span className="screen-reader-text">
                       {rung === 'base'
