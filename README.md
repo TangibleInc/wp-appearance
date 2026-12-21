@@ -100,7 +100,14 @@ Strings use the package's own text domain, `tangible-wp-appearance`. A plugin bu
 
 ## Develop
 
-Needs PHP 8.2+. The PHP tests (`tests/`) need no WordPress: the bootstrap stubs the few functions the package calls. Run them with PHPUnit 10.5 from the repository root. The JavaScript half has its own tests and CI; see [`js/README.md`](js/README.md).
+Needs PHP 8.2+. The PHP tests need no WordPress: the bootstrap stubs the few functions the package calls.
+
+```sh
+composer install
+composer test
+```
+
+CI runs them on PHP 8.2 and 8.4. The JavaScript half has its own tests and CI; see [`js/README.md`](js/README.md).
 
 ## Releasing
 
