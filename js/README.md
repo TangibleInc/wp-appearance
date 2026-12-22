@@ -57,7 +57,9 @@ in that page's stylesheet for their geometry.
 
 ## Releasing
 
-Bump `version` in `js/package.json`, merge, then tag and push: `git tag v0.2.1 && git push --tags`.
+Bump `version` in `js/package.json`, merge, then tag and push: `git tag @tangible/wp-appearance@0.2.1 && git push origin @tangible/wp-appearance@0.2.1`.
 `.github/workflows/publish.yml` publishes `js/` to npm through npm trusted publishing (OIDC): no
-token; npmjs.com names this repository and that workflow as the package's trusted publisher. The
-`v` tags are the npm package's; the PHP package's versions are the bare `x.y.z` tags Packagist reads.
+token; npmjs.com names this repository and that workflow as the package's trusted publisher.
+
+Tags that start with the package name are npm's; the PHP package's versions are the bare `x.y.z`
+tags. Never tag `v0.2.1`: Packagist reads it as version 0.2.1 of the PHP package.

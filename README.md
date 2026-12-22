@@ -111,7 +111,7 @@ CI runs them on PHP 8.2 and 8.4. The JavaScript half has its own tests and CI; s
 
 ## Releasing
 
-The PHP package's versions are the bare `x.y.z` tags Packagist reads. The npm package's are the `v` tags; see [`js/README.md`](js/README.md#releasing).
+The PHP package's versions are the bare `x.y.z` tags Packagist reads. The npm package's are the `@tangible/wp-appearance@x.y.z` tags; see [`js/README.md`](js/README.md#releasing).
 
 ## License
 
