@@ -1,0 +1,7 @@
+# Composer installs the PHP package only: the JS half (npm) and CI stay out of its archive.
+/js export-ignore
+/.github export-ignore
+/.gitattributes export-ignore
+/tests export-ignore
+/phpunit.xml export-ignore
+/.gitignore export-ignore

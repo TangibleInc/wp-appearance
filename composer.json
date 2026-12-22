@@ -23,6 +23,12 @@
   "require": {
     "php": ">=8.2"
   },
+  "require-dev": {
+    "phpunit/phpunit": "^10.5"
+  },
+  "scripts": {
+    "test": "phpunit"
+  },
   "extra": {
     "branch-alias": {
       "dev-trunk": "0.1.x-dev"

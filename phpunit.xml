@@ -1,9 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  Run from this directory with the monorepo's phpunit:
-    ../../vendor/bin/phpunit
-  The bootstrap autoloads src/ itself and stubs the few WordPress functions
-  the package reaches, so no per-package composer install is needed.
+  composer install && composer test
+  No WordPress needed: the bootstrap autoloads src/ itself and stubs the few
+  WordPress functions the package reaches.
 -->
 <phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/10.5/phpunit.xsd"
