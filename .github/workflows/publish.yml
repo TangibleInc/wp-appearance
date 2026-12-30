@@ -22,6 +22,7 @@ on:
 
 jobs:
   publish:
+    # Not Blacksmith: releases stay on a GitHub-hosted runner, which npm provenance needs.
     runs-on: ubuntu-latest
     defaults:
       run:
