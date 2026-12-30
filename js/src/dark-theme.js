@@ -214,13 +214,13 @@ export function lacksDark(theme) {
 
 /**
  * The dark counterpart of effectiveColors(): TUI's dark defaults with the
- * theme's dark half, stored or derived, on top.
+ * theme's dark half on top. It doesn't derive that half; see completeDark.
  *
  * @param {Object} theme
  * @return {{ladders:Object, neutral:Object, focus_ring:string}} the effective map
  */
 export function effectiveDarkColors(theme) {
-  const dark = completeDark(theme).colors_dark ?? {};
+  const dark = theme?.colors_dark ?? {};
   return {
     ladders: Object.fromEntries(
       LADDERS.map((name) => [

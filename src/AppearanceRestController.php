@@ -96,6 +96,7 @@ final class AppearanceRestController {
         return [
             'version' => ['type' => 'integer', 'readonly' => true],
             'color_scheme' => ['type' => 'string', 'enum' => Appearance::COLOR_SCHEMES],
+            'prefer_theme_colors' => ['type' => 'boolean'],
             'colors' => ['type' => 'object'],
             'colors_dark' => ['type' => 'object'],
             'layout' => ['type' => 'object'],

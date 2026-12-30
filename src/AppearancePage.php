@@ -79,6 +79,7 @@ final class AppearancePage {
                 'docs_url' => apply_filters('tangible_appearance_docs_url', 'https://docs.tangiblelms.com/'),
                 'previews' => PreviewRegistry::collect(),
                 'dark_mode' => self::showsDarkMode(),
+                'theme_colors' => self::themeColors(),
             ]).';',
             'before',
         );
@@ -95,6 +96,26 @@ final class AppearancePage {
      */
     public static function showsDarkMode(): bool {
         return true === apply_filters(self::DARK_MODE_FILTER, false);
+    }
+
+    /**
+     * The WordPress theme's colours for the panel, with what to call the theme
+     * and where to edit them. Null when it offers none, which hides the choice.
+     *
+     * @return array<string, mixed>|null
+     */
+    private static function themeColors(): ?array {
+        $offered = ThemeColors::offered();
+        if ([] === $offered) {
+            return null;
+        }
+
+        return $offered + [
+            'name' => wp_get_theme()->get('Name'),
+            'edit_url' => wp_is_block_theme() && current_user_can('edit_theme_options')
+                ? add_query_arg('p', rawurlencode('/styles'), admin_url('site-editor.php'))
+                : null,
+        ];
     }
 
     /** The canonical URL, for the plugins' link-through tabs. */

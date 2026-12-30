@@ -103,10 +103,11 @@ export function effectiveLadder(theme, name, defaults = TUI_DEFAULTS) {
  * @param {Object} theme
  * @param {string} name
  * @param {string} baseHex
+ * @param {Object} [defaults] what an untouched ladder shows
  * @return {Object} the updated theme
  */
-export function withLadderBase(theme, name, baseHex) {
-  const current = effectiveLadder(theme, name);
+export function withLadderBase(theme, name, baseHex, defaults = TUI_DEFAULTS) {
+  const current = effectiveLadder(theme, name, defaults);
   if (current.mode === 'custom') {
     return setAt(theme, ['colors', name], {
       mode: 'custom',
@@ -128,10 +129,11 @@ export function withLadderBase(theme, name, baseHex) {
  * @param {Object}             theme
  * @param {string}             name
  * @param {'derived'|'custom'} mode
+ * @param {Object}             [defaults] what an untouched ladder shows
  * @return {Object} the updated theme
  */
-export function withLadderMode(theme, name, mode) {
-  const current = effectiveLadder(theme, name);
+export function withLadderMode(theme, name, mode, defaults = TUI_DEFAULTS) {
+  const current = effectiveLadder(theme, name, defaults);
   if (mode === current.mode) return theme;
 
   if (mode === 'custom') {
@@ -163,12 +165,13 @@ export function withLadderMode(theme, name, mode) {
  * @param {string} name
  * @param {string} rung
  * @param {string} hex
+ * @param {Object} [defaults] what an untouched ladder shows
  * @return {Object} the updated theme
  */
-export function withLadderRung(theme, name, rung, hex) {
+export function withLadderRung(theme, name, rung, hex, defaults = TUI_DEFAULTS) {
   if (!RUNGS.includes(rung)) return theme;
-  const custom = withLadderMode(theme, name, 'custom');
-  const current = effectiveLadder(custom, name);
+  const custom = withLadderMode(theme, name, 'custom', defaults);
+  const current = effectiveLadder(custom, name, defaults);
   return setAt(custom, ['colors', name], {
     mode: 'custom',
     base: rung === 'base' ? hex : current.base,
@@ -195,8 +198,7 @@ export function withNeutral(theme, role, hex) {
   if (!NEUTRAL_ROLES.includes(role)) return theme;
   // Text on accents is the one neutral with a derived dark value; clearing
   // it has it derived again from the new one (see completeDark).
-  const next =
-    role === 'fg_on_accent' ? unsetAt(theme, ['colors_dark', 'neutral', role]) : theme;
+  const next = role === 'fg_on_accent' ? unsetAt(theme, ['colors_dark', 'neutral', role]) : theme;
   return hex === null
     ? unsetAt(next, ['colors', 'neutral', role])
     : setAt(next, ['colors', 'neutral', role], hex);

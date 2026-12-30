@@ -32,6 +32,7 @@ export function mountAppearancePage(options = {}) {
         docsUrl={boot.docs_url}
         previews={Array.isArray(boot.previews) ? boot.previews : []}
         darkMode={boot.dark_mode === true}
+        themeColors={boot.theme_colors ?? null}
       />
     </ToastProvider>
   );

@@ -45,6 +45,10 @@ document.addEventListener('DOMContentLoaded', () => mountAppearancePage());
   (`completeDark`): the brand color where it is legible on TUI's dark surfaces,
   otherwise the nearest lightness that is. Anything that saves a theme without
   the panel has to do the same, or dark mode shows TUI's own colors.
+- **The WordPress theme's colors.** When the theme offers some (the PHP package's
+  `tangible_appearance_theme_colors` filter), untouched controls show them, and a
+  switch lets them win (`prefer_theme_colors`). `appliedTheme()` is the JS mirror
+  of `ThemeColors::applyTo()`; the preview and the contrast checks read it.
 - **Contrast.** Non-blocking WCAG warnings for the pairs that matter most:
   accent fills against the foreground on them, the focus ring against the
   surfaces it sits on, muted text against the page.

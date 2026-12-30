@@ -49,10 +49,10 @@ final class Bootstrap {
             return;
         }
 
-        // The front-end base first, then the site's theme: both at zero
-        // specificity, so the theme wins on source order.
+        // The front-end base first, then the site's colours and layout: both at zero
+        // specificity, so the later one wins on source order.
         $css = CssEmitter::frontEndBase();
-        $theme = CssEmitter::css(Appearance::load());
+        $theme = CssEmitter::css(ThemeColors::applyTo(Appearance::load()));
         if ('' !== $theme) {
             $css .= "\n".$theme;
         }

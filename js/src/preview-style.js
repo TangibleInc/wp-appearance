@@ -26,7 +26,7 @@ export const isPrintableColor = (value) => typeof value === 'string' && COLOR_PA
  * fires. Only a complete set of values shows TUI's defaults rather than
  * WordPress's blue where the draft is silent.
  *
- * @param {Object}         draft    the draft theme
+ * @param {Object}         draft    the draft theme, as the front end would get it (see appliedTheme)
  * @param {'light'|'dark'} [scheme]
  * @return {Record<string, string>} CSS custom property => value
  */
@@ -84,7 +84,7 @@ export function previewStyle(draft, scheme = 'light') {
  * every interface. This does the same, and the id keeps it above the
  * admin theme's `.wp-admin .tui-interface` (0,2,0) as well.
  *
- * @param {Object}         draft    the draft theme
+ * @param {Object}         draft    the draft theme, as the front end would get it (see appliedTheme)
  * @param {string}         frameId  the frame element's id
  * @param {'light'|'dark'} [scheme]
  * @return {string} CSS

@@ -27,6 +27,9 @@ namespace Tangible\WP\Appearance;
  *   color_scheme   light | auto | dark — which data-theme plugins stamp
  *                  on their .tui-interface roots. Reserved: nothing reads
  *                  it yet.
+ *   prefer_theme_colors
+ *                  true, or absent: whether the WordPress theme's colours
+ *                  win over the ones here (see ThemeColors).
  *   colors         { primary|secondary|info|success|warning|danger:
  *                      { mode: derived|custom, base?: colour,
  *                        ladder: { strongest … subtlest: colour } },
@@ -134,6 +137,14 @@ final class Appearance {
                 $theme['color_scheme'] = $raw['color_scheme'];
             } else {
                 $errors['color_scheme'] = 'must be one of '.implode(', ', self::COLOR_SCHEMES);
+            }
+        }
+
+        if (isset($raw['prefer_theme_colors'])) {
+            if (!\is_bool($raw['prefer_theme_colors'])) {
+                $errors['prefer_theme_colors'] = 'must be true or false';
+            } elseif ($raw['prefer_theme_colors']) {
+                $theme['prefer_theme_colors'] = true;
             }
         }
 

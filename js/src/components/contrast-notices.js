@@ -13,10 +13,10 @@ import { effectiveColors } from '../theme-draft';
  * inaccessible site. Advisory: nothing here stops a save.
  *
  * @param {Object} props
- * @param {Object} props.draft
+ * @param {Object} props.theme the draft with the WordPress theme's colours applied
  */
-export function ContrastNotices({ draft }) {
-  const failures = useMemo(() => contrastFailures(effectiveColors(draft)), [draft]);
+export function ContrastNotices({ theme }) {
+  const failures = useMemo(() => contrastFailures(effectiveColors(theme)), [theme]);
 
   if (failures.length === 0) {
     return null;

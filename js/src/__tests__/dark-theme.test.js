@@ -174,7 +174,9 @@ describe('completeDark', () => {
 
 describe('the dark preview', () => {
   it('shows TUI’s dark defaults with the derived colours over them', () => {
-    const draft = withNeutral(withLadderBase(EMPTY, 'primary', '#7c3aed'), 'bg', '#fff8f0');
+    const draft = completeDark(
+      withNeutral(withLadderBase(EMPTY, 'primary', '#7c3aed'), 'bg', '#fff8f0')
+    );
     const style = previewStyle(draft, 'dark');
     expect(style['--tui-color-bg']).toBe('#0c121f');
     expect(style['--tui-theme-primary-base']).toBe('#7c3aed');

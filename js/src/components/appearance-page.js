@@ -10,6 +10,7 @@ import { Accordion, Button, Icon, Notice, useToast } from '@tangible/ui';
 // By path — see mount.js for why not the kit's index.
 import { saveTheme } from '../api';
 import { completeDark, lacksDark } from '../dark-theme';
+import { appliedTheme } from '../theme-colors';
 import { ColorsSection } from './colors-section';
 import { LayoutSection } from './layout-section';
 import { PreviewSection } from './preview-section';
@@ -33,8 +34,15 @@ const EMPTY_THEME = { version: 1 };
  * @param {string}  [props.docsUrl]
  * @param {Array}   [props.previews]     each plugin's preview content, from PreviewRegistry
  * @param {boolean} [props.darkMode]     show the dark mode settings (the tangible_appearance_dark_mode filter)
+ * @param {Object}  [props.themeColors]  the WordPress theme's own colours, with its name and edit_url (the tangible_appearance_theme_colors filter)
  */
-export function AppearancePage({ initialTheme, docsUrl, previews = [], darkMode = false }) {
+export function AppearancePage({
+  initialTheme,
+  docsUrl,
+  previews = [],
+  darkMode = false,
+  themeColors = null,
+}) {
   const { toast } = useToast();
   const [saved, setSaved] = useState(() => initialTheme ?? EMPTY_THEME);
   const [draft, setDraft] = useState(saved);
@@ -44,6 +52,8 @@ export function AppearancePage({ initialTheme, docsUrl, previews = [], darkMode 
 
   const dirty = useMemo(() => JSON.stringify(draft) !== JSON.stringify(saved), [draft, saved]);
   const missingDark = useMemo(() => darkMode && lacksDark(saved), [darkMode, saved]);
+
+  const applied = useMemo(() => appliedTheme(draft, themeColors), [draft, themeColors]);
 
   const update = useCallback((transform) => setDraft((current) => transform(current)), []);
 
@@ -102,7 +112,7 @@ export function AppearancePage({ initialTheme, docsUrl, previews = [], darkMode 
         </h2>
         <p className="tangible-appearance__intro-text">
           {__(
-            'One look for every Tangible plugin on this site. Only what you change is stored; everything else follows the design system’s defaults.',
+            'One look for every Tangible plugin on this site. Only what you change is stored; everything else keeps its default.',
             'tangible-wp-appearance'
           )}{' '}
           {docsUrl &&
@@ -127,14 +137,20 @@ export function AppearancePage({ initialTheme, docsUrl, previews = [], darkMode 
           <Accordion.Item value="preview" headingLevel={2} className="tangible-appearance__section">
             <Accordion.Trigger>{__('Preview', 'tangible-wp-appearance')}</Accordion.Trigger>
             <Accordion.Panel>
-              <PreviewSection previews={previews} draft={draft} darkMode={darkMode} />
+              <PreviewSection previews={previews} theme={applied} darkMode={darkMode} />
             </Accordion.Panel>
           </Accordion.Item>
         )}
         <Accordion.Item value="colors" headingLevel={2} className="tangible-appearance__section">
           <Accordion.Trigger>{__('Colors', 'tangible-wp-appearance')}</Accordion.Trigger>
           <Accordion.Panel>
-            <ColorsSection draft={draft} onChange={update} errors={errors} />
+            <ColorsSection
+              draft={draft}
+              applied={applied}
+              themeColors={themeColors}
+              onChange={update}
+              errors={errors}
+            />
           </Accordion.Panel>
         </Accordion.Item>
         <Accordion.Item value="layout" headingLevel={2} className="tangible-appearance__section">
