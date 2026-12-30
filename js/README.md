@@ -41,6 +41,10 @@ document.addEventListener('DOMContentLoaded', () => mountAppearancePage());
 - **Ladder derivation.** A base colour becomes seven rungs in OKLCH, shaped
   after TUI's own palettes. `mode: 'derived'` re-derives when the base changes;
   `mode: 'custom'` edits rungs individually. PHP emits the stored rungs verbatim.
+- **Dark mode.** Saving fills in `colors_dark` from the light colors
+  (`completeDark`): the brand color where it is legible on TUI's dark surfaces,
+  otherwise the nearest lightness that is. Anything that saves a theme without
+  the panel has to do the same, or dark mode shows TUI's own colors.
 - **Contrast.** Non-blocking WCAG warnings for the pairs that matter most:
   accent fills against the foreground on them, the focus ring against the
   surfaces it sits on, muted text against the page.

@@ -40,12 +40,13 @@ function toHex8({ r, g, b, a }) {
 }
 
 /**
- * Resolve every semantic variable's Light value to a hex string, following
- * aliases into the primitives collection.
+ * Resolve every semantic variable's value in one mode to a hex string,
+ * following aliases into the primitives collection.
  *
+ * @param {'Light'|'Dark'} mode
  * @return {Record<string, string>} cssVar => hex
  */
-function readLightValues() {
+function readValues(mode) {
   const byName = new Map();
   for (const collection of tokens.collections) {
     for (const variable of collection.variables) {
@@ -53,13 +54,13 @@ function readLightValues() {
     }
   }
 
-  const resolve = (variable, mode, depth = 0) => {
+  const resolve = (variable, depth = 0) => {
     if (!variable || depth > 8) return null;
     const value =
       variable.values[mode] ?? variable.values.Default ?? Object.values(variable.values)[0];
     if (!value) return null;
     if (value.hex) return value.hex.toLowerCase();
-    if (value.alias) return resolve(byName.get(value.alias), mode, depth + 1);
+    if (value.alias) return resolve(byName.get(value.alias), depth + 1);
     if (typeof value.r === 'number') return toHex8(value);
     return null;
   };
@@ -67,30 +68,44 @@ function readLightValues() {
   const out = {};
   for (const variable of byName.values()) {
     if (variable.cssVar && variable.type === 'COLOR') {
-      const hex = resolve(variable, 'Light');
+      const hex = resolve(variable);
       if (hex) out[variable.cssVar] = hex;
     }
   }
   return out;
 }
 
-const light = readLightValues();
+/**
+ * @param {Record<string, string>} values cssVar => hex
+ * @return {{ladders:Object, neutral:Object, focus_ring:string}} the values in the stored theme's shape
+ */
+const inThemeShape = (values) => ({
+  ladders: Object.fromEntries(
+    LADDERS.map((name) => [
+      name,
+      Object.fromEntries(RUNGS.map((rung) => [rung, values[`--tui-theme-${name}-${rung}`]])),
+    ])
+  ),
+  neutral: Object.fromEntries(
+    NEUTRAL_ROLES.map((role) => [role, values[`--tui-color-${role.replace(/_/g, '-')}`]])
+  ),
+  focus_ring: values['--tui-focus-ring-color'],
+});
+
+const dark = readValues('Dark');
 
 /**
  * The defaults in the stored theme's shape:
  * `{ ladders: {primary: {strongest…subtlest}}, neutral: {bg…divider}, focus_ring }`.
  */
-export const TUI_DEFAULTS = {
-  ladders: Object.fromEntries(
-    LADDERS.map((name) => [
-      name,
-      Object.fromEntries(RUNGS.map((rung) => [rung, light[`--tui-theme-${name}-${rung}`]])),
-    ])
+export const TUI_DEFAULTS = inThemeShape(readValues('Light'));
+
+/** The same for TUI's dark palette, plus the text colour each ladder's base carries. */
+export const TUI_DARK_DEFAULTS = {
+  ...inThemeShape(dark),
+  on_base: Object.fromEntries(
+    LADDERS.map((name) => [name, dark[`--tui-theme-${name}-on-base`]])
   ),
-  neutral: Object.fromEntries(
-    NEUTRAL_ROLES.map((role) => [role, light[`--tui-color-${role.replace(/_/g, '-')}`]])
-  ),
-  focus_ring: light['--tui-focus-ring-color'],
 };
 
 /** The @tangible/ui version the defaults were read from. */

@@ -1,3 +1,4 @@
+import { effectiveDarkColors } from './dark-theme';
 import { LADDERS, NEUTRAL_ROLES } from './defaults';
 import { RUNGS } from './ladder';
 import { effectiveColors, getAt } from './theme-draft';
@@ -25,11 +26,12 @@ export const isPrintableColor = (value) => typeof value === 'string' && COLOR_PA
  * fires. Only a complete set of values shows TUI's defaults rather than
  * WordPress's blue where the draft is silent.
  *
- * @param {Object} draft the draft theme
+ * @param {Object}         draft    the draft theme
+ * @param {'light'|'dark'} [scheme]
  * @return {Record<string, string>} CSS custom property => value
  */
-export function previewStyle(draft) {
-  const colors = effectiveColors(draft);
+export function previewStyle(draft, scheme = 'light') {
+  const colors = scheme === 'dark' ? effectiveDarkColors(draft) : effectiveColors(draft);
   const style = {};
 
   // Anything failing the grammar is dropped, not printed — the emitter's
@@ -82,16 +84,17 @@ export function previewStyle(draft) {
  * every interface. This does the same, and the id keeps it above the
  * admin theme's `.wp-admin .tui-interface` (0,2,0) as well.
  *
- * @param {Object} draft   the draft theme
- * @param {string} frameId the frame element's id
+ * @param {Object}         draft    the draft theme
+ * @param {string}         frameId  the frame element's id
+ * @param {'light'|'dark'} [scheme]
  * @return {string} CSS
  */
-export function previewCss(draft, frameId) {
+export function previewCss(draft, frameId, scheme = 'light') {
   if (!/^[A-Za-z][\w:-]*$/.test(frameId)) {
     throw new Error(`Preview frame id "${frameId}" is not a usable selector`);
   }
   const selector = `#${frameId.replace(/:/g, '\\:')}`;
-  const declarations = Object.entries(previewStyle(draft))
+  const declarations = Object.entries(previewStyle(draft, scheme))
     .map(([property, value]) => `  ${property}: ${value};`)
     .join('\n');
 

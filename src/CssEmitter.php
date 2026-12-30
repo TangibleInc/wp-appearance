@@ -17,8 +17,10 @@ namespace Tangible\WP\Appearance;
  *   0,1,0, the attribute sitting outside the :where(). So the light
  *   override goes at `:where(.tui-interface)` too: equal to the light
  *   roles and later, so it wins them; lower than the dark roles, so dark
- *   mode survives. A dark override, when a theme carries one, goes at
- *   TUI's own dark selector and beats the light block the same way.
+ *   mode survives. The dark overrides go at TUI's own dark selectors and
+ *   beat both the same way: on an interface with the attribute, on one
+ *   inheriting it from an ancestor, and again for `auto` when the visitor's
+ *   system is dark.
  *
  * - Layout — the spacing base, the font-size multiplier, border widths,
  *   the radius scale — is emitted at `:where(.tui-interface)` too, as a
@@ -69,7 +71,8 @@ final class CssEmitter {
      * @return string CSS, or '' when the theme has nothing to say
      */
     public static function css(array $theme, ?string $scope = null): string {
-        $interface = '.tui-interface'.self::scopeSelector($scope);
+        $attribute = self::scopeSelector($scope);
+        $interface = '.tui-interface'.$attribute;
         $blocks = [];
 
         $light = self::colorDeclarations($theme['colors'] ?? []);
@@ -84,7 +87,9 @@ final class CssEmitter {
 
         $dark = self::colorDeclarations($theme['colors_dark'] ?? []);
         if ([] !== $dark) {
-            $blocks[] = self::block(":where({$interface})[data-theme=\"dark\"]", $dark);
+            $blocks[] = self::block(self::schemeSelector('dark', $attribute), $dark);
+            $blocks[] = "@media (prefers-color-scheme: dark) {\n"
+                .self::block(self::schemeSelector('auto', $attribute), $dark)."\n}";
         }
 
         return implode("\n", $blocks);
@@ -181,6 +186,15 @@ final class CssEmitter {
         }
 
         return $out;
+    }
+
+    /**
+     * TUI's own selector for a colour scheme: an interface with the
+     * attribute, or one without it under an ancestor that has it. Both 0,1,0.
+     */
+    private static function schemeSelector(string $scheme, string $scopeAttribute): string {
+        return ":where(.tui-interface{$scopeAttribute})[data-theme=\"{$scheme}\"],\n"
+            .":where([data-theme=\"{$scheme}\"]) .tui-interface:where({$scopeAttribute}:not([data-theme]))";
     }
 
     private static function scopeSelector(?string $scope): string {

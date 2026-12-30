@@ -64,7 +64,7 @@ colors         primary|secondary|info|success|warning|danger:
                    ladder: { strongest, stronger, strong, base, soft, subtle, subtlest } }
                neutral: { bg, bg_surface, …, border, divider }
                focus_ring: color
-colors_dark    the same shape, for TUI's dark palette (reserved: accepted and printed, no UI writes it)
+colors_dark    the same shape, for TUI's dark palette (the panel derives it from `colors`)
 layout         spacing_base, base_font_size, border_width, border_width_bold: px
                radius_preset: squared|rounded|pill|custom
                radius: { xs, sm, md, lg, xl }: px
@@ -72,9 +72,11 @@ layout         spacing_base, base_font_size, border_width, border_width_bold: px
 
 The panel derives color ladders and radius steps. PHP stores and prints the results and does no color math.
 
+On save the panel also derives `colors_dark` from the color ladders, the text on accents and the focus ring, so a site's brand shows in dark mode too. It keeps the chosen color where that is legible on TUI's dark surfaces and otherwise moves it to the nearest lightness that is. Other neutrals stay on TUI's dark values. A dark ladder stored with `mode: custom` is never changed. A theme saved before the panel did this has no dark colors until it's saved again; the page says so where dark mode settings are shown.
+
 On the **front end only**, the package attaches the theme to the `tangible-ui` handle as inline CSS (`wp_enqueue_scripts`, priority 100). A page that loads no Tangible stylesheet prints nothing. wp-admin keeps the plugins' WordPress-admin look on purpose: a site's brand doesn't belong there.
 
-The overrides are printed at `:where(.tui-interface)`, zero specificity, after TUI's own tokens, so they win on source order and TUI's dark mode still applies. **A plugin stylesheet must never set TUI variables at a higher specificity:** it prints after `tangible-ui` and would beat both the site's theme and dark mode.
+The overrides are printed at `:where(.tui-interface)`, zero specificity, after TUI's own tokens, so they win on source order and TUI's dark mode still applies. The dark overrides are printed at TUI's own dark selectors: `data-theme="dark"` on the interface or on an ancestor, and `data-theme="auto"` when the visitor's system is dark. **A plugin stylesheet must never set TUI variables at a higher specificity:** it prints after `tangible-ui` and would beat both the site's theme and dark mode.
 
 | API | Does |
 |---|---|
@@ -92,6 +94,7 @@ The overrides are printed at `:where(.tui-interface)`, zero specificity, after T
 ## Hooks
 
 - **`tangible_appearance_previews`** (filter): content for the panel's live preview, one entry per plugin. Each entry is `[ 'id' => 'quiz', 'label' => __( 'Quiz', 'my-plugin' ), 'render' => fn (): string => '…', 'enqueue' => fn () => … ]`. `id` is `[a-z0-9_-]`, `enqueue` is optional, and an invalid or failing entry is dropped with `_doing_it_wrong()`. The HTML is placed in a `.tui-interface` frame on the settings page, not an iframe, so the plugin's own front-end styles apply. Scripts that enhance that markup should start on the `tangible-appearance:preview-mounted` document event (the frame is in `detail.root`), not on `DOMContentLoaded`.
+- **`tangible_appearance_dark_mode`** (filter): whether the settings page shows its dark mode settings. Default `false`. Return `true` from a plugin that puts dark mode on the site, or from a snippet: `add_filter( 'tangible_appearance_dark_mode', '__return_true' );`. It only affects what the page shows: dark colors are always derived on save and printed, so any interface with `data-theme="dark"` gets the site's brand.
 - **`tangible_appearance_docs_url`** (filter): where the panel's help link points. Default `https://docs.tangiblelms.com/`.
 
 ## Translations

@@ -193,9 +193,13 @@ export function withoutLadder(theme, name) {
  */
 export function withNeutral(theme, role, hex) {
   if (!NEUTRAL_ROLES.includes(role)) return theme;
+  // Text on accents is the one neutral with a derived dark value; clearing
+  // it has it derived again from the new one (see completeDark).
+  const next =
+    role === 'fg_on_accent' ? unsetAt(theme, ['colors_dark', 'neutral', role]) : theme;
   return hex === null
-    ? unsetAt(theme, ['colors', 'neutral', role])
-    : setAt(theme, ['colors', 'neutral', role], hex);
+    ? unsetAt(next, ['colors', 'neutral', role])
+    : setAt(next, ['colors', 'neutral', role], hex);
 }
 
 /**
@@ -204,9 +208,11 @@ export function withNeutral(theme, role, hex) {
  * @return {Object} the updated theme
  */
 export function withFocusRing(theme, hex) {
+  // The dark ring follows this one, so it is derived again.
+  const next = unsetAt(theme, ['colors_dark', 'focus_ring']);
   return hex === null
-    ? unsetAt(theme, ['colors', 'focus_ring'])
-    : setAt(theme, ['colors', 'focus_ring'], hex);
+    ? unsetAt(next, ['colors', 'focus_ring'])
+    : setAt(next, ['colors', 'focus_ring'], hex);
 }
 
 /**

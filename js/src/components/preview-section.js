@@ -25,14 +25,16 @@ import { SettingsRow } from './settings-row';
  * @param {Object}                                      props
  * @param {Array<{id:string,label:string,html:string}>} props.previews from the boot object
  * @param {Object}                                      props.draft
+ * @param {boolean}                                     props.darkMode offer a dark preview
  */
-export function PreviewSection({ previews, draft }) {
+export function PreviewSection({ previews, draft, darkMode }) {
   const [activeId, setActiveId] = useState(() => previews[0]?.id);
   const active = previews.find((preview) => preview.id === activeId) ?? previews[0];
   const frameRef = useRef(null);
   // useId yields ":r1:"-style ids; a leading letter makes it a selector.
   const frameId = `tangible-appearance-preview-${useId().replace(/:/g, '')}`;
-  const css = useMemo(() => previewCss(draft, frameId), [draft, frameId]);
+  const [scheme, setScheme] = useState('light');
+  const css = useMemo(() => previewCss(draft, frameId, scheme), [draft, frameId, scheme]);
 
   useEffect(() => {
     if (frameRef.current) {
@@ -53,21 +55,41 @@ export function PreviewSection({ previews, draft }) {
       )}
     >
       <div className="tangible-appearance-preview">
-        {previews.length > 1 && (
-          <SegmentedControl
-            variant="pill"
-            size="md"
-            value={active.id}
-            onValueChange={(id) => setActiveId(String(id))}
-            aria-label={__('Preview', 'tangible-wp-appearance')}
-            className="tangible-appearance-preview__switcher"
-          >
-            {previews.map((preview) => (
-              <SegmentedControl.Item key={preview.id} value={preview.id}>
-                {preview.label}
-              </SegmentedControl.Item>
-            ))}
-          </SegmentedControl>
+        {(previews.length > 1 || darkMode) && (
+          <div className="tangible-appearance-preview__controls">
+            {previews.length > 1 && (
+              <SegmentedControl
+                variant="pill"
+                size="md"
+                value={active.id}
+                onValueChange={(id) => setActiveId(String(id))}
+                aria-label={__('Preview', 'tangible-wp-appearance')}
+              >
+                {previews.map((preview) => (
+                  <SegmentedControl.Item key={preview.id} value={preview.id}>
+                    {preview.label}
+                  </SegmentedControl.Item>
+                ))}
+              </SegmentedControl>
+            )}
+            {darkMode && (
+              <SegmentedControl
+                variant="pill"
+                size="md"
+                value={scheme}
+                onValueChange={(next) => setScheme(String(next))}
+                aria-label={__('Preview color scheme', 'tangible-wp-appearance')}
+                className="tangible-appearance-preview__scheme"
+              >
+                <SegmentedControl.Item value="light">
+                  {__('Light', 'tangible-wp-appearance')}
+                </SegmentedControl.Item>
+                <SegmentedControl.Item value="dark">
+                  {__('Dark', 'tangible-wp-appearance')}
+                </SegmentedControl.Item>
+              </SegmentedControl>
+            )}
+          </div>
         )}
         <style>{css}</style>
         {/* Two elements on purpose. The outer is the panel's chrome — border,
@@ -86,6 +108,8 @@ export function PreviewSection({ previews, draft }) {
             // anything under this marker, so the stage shows the front end,
             // not WordPress chrome. See _wp-admin-theme.scss.
             data-tangible-frontend=""
+            // TUI's own dark tokens for everything the draft doesn't cover.
+            data-theme={scheme}
             // Server-rendered by the plugin that registered it; see PreviewRegistry.
             dangerouslySetInnerHTML={{ __html: active.html }}
           />
