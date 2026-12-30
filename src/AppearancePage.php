@@ -23,6 +23,7 @@ final class AppearancePage {
     public const SLUG = 'tangible_appearance';
     public const HOOK = 'settings_page_'.self::SLUG;
     public const ROOT_ID = 'tangible-appearance-root';
+    public const DARK_MODE_FILTER = 'tangible_appearance_dark_mode';
 
     public function register(): void {
         add_action('admin_menu', [$this, 'addPage']);
@@ -77,11 +78,23 @@ final class AppearancePage {
                 'root_id' => self::ROOT_ID,
                 'docs_url' => apply_filters('tangible_appearance_docs_url', 'https://docs.tangiblelms.com/'),
                 'previews' => PreviewRegistry::collect(),
+                'dark_mode' => self::showsDarkMode(),
             ]).';',
             'before',
         );
 
         wp_set_script_translations(PanelBundle::HANDLE, 'tangible-wp-appearance');
+    }
+
+    /**
+     * Whether the panel shows its dark mode settings. Off until something
+     * on the site says dark mode is in use there: a plugin, or a snippet.
+     *
+     * It hides settings, not colours. The panel derives and stores the dark
+     * colours either way, so an interface that does go dark keeps the brand.
+     */
+    public static function showsDarkMode(): bool {
+        return true === apply_filters(self::DARK_MODE_FILTER, false);
     }
 
     /** The canonical URL, for the plugins' link-through tabs. */

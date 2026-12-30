@@ -25,14 +25,16 @@ const EMPTY_THEME = { version: 1 };
  * back keyed by dotted path and are handed down to the control they name.
  *
  * The dark half is derived as the theme is saved, so it is never an edit of
- * its own. A theme saved before that existed can be saved as it stands.
+ * its own. That happens whether or not the dark mode settings show; when they
+ * do, a theme saved before it existed can be saved as it stands.
  *
- * @param {Object} props
- * @param {Object} [props.initialTheme] the stored theme, preloaded by PHP
- * @param {string} [props.docsUrl]
- * @param {Array}  [props.previews]     each plugin's preview content, from PreviewRegistry
+ * @param {Object}  props
+ * @param {Object}  [props.initialTheme] the stored theme, preloaded by PHP
+ * @param {string}  [props.docsUrl]
+ * @param {Array}   [props.previews]     each plugin's preview content, from PreviewRegistry
+ * @param {boolean} [props.darkMode]     show the dark mode settings (the tangible_appearance_dark_mode filter)
  */
-export function AppearancePage({ initialTheme, docsUrl, previews = [] }) {
+export function AppearancePage({ initialTheme, docsUrl, previews = [], darkMode = false }) {
   const { toast } = useToast();
   const [saved, setSaved] = useState(() => initialTheme ?? EMPTY_THEME);
   const [draft, setDraft] = useState(saved);
@@ -41,7 +43,7 @@ export function AppearancePage({ initialTheme, docsUrl, previews = [] }) {
   const [failure, setFailure] = useState(null);
 
   const dirty = useMemo(() => JSON.stringify(draft) !== JSON.stringify(saved), [draft, saved]);
-  const missingDark = useMemo(() => lacksDark(saved), [saved]);
+  const missingDark = useMemo(() => darkMode && lacksDark(saved), [darkMode, saved]);
 
   const update = useCallback((transform) => setDraft((current) => transform(current)), []);
 
@@ -125,7 +127,7 @@ export function AppearancePage({ initialTheme, docsUrl, previews = [] }) {
           <Accordion.Item value="preview" headingLevel={2} className="tangible-appearance__section">
             <Accordion.Trigger>{__('Preview', 'tangible-wp-appearance')}</Accordion.Trigger>
             <Accordion.Panel>
-              <PreviewSection previews={previews} draft={draft} />
+              <PreviewSection previews={previews} draft={draft} darkMode={darkMode} />
             </Accordion.Panel>
           </Accordion.Item>
         )}

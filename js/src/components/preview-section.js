@@ -25,8 +25,9 @@ import { SettingsRow } from './settings-row';
  * @param {Object}                                      props
  * @param {Array<{id:string,label:string,html:string}>} props.previews from the boot object
  * @param {Object}                                      props.draft
+ * @param {boolean}                                     props.darkMode offer a dark preview
  */
-export function PreviewSection({ previews, draft }) {
+export function PreviewSection({ previews, draft, darkMode }) {
   const [activeId, setActiveId] = useState(() => previews[0]?.id);
   const active = previews.find((preview) => preview.id === activeId) ?? previews[0];
   const frameRef = useRef(null);
@@ -54,38 +55,42 @@ export function PreviewSection({ previews, draft }) {
       )}
     >
       <div className="tangible-appearance-preview">
-        <div className="tangible-appearance-preview__controls">
-          {previews.length > 1 && (
-            <SegmentedControl
-              variant="pill"
-              size="md"
-              value={active.id}
-              onValueChange={(id) => setActiveId(String(id))}
-              aria-label={__('Preview', 'tangible-wp-appearance')}
-            >
-              {previews.map((preview) => (
-                <SegmentedControl.Item key={preview.id} value={preview.id}>
-                  {preview.label}
+        {(previews.length > 1 || darkMode) && (
+          <div className="tangible-appearance-preview__controls">
+            {previews.length > 1 && (
+              <SegmentedControl
+                variant="pill"
+                size="md"
+                value={active.id}
+                onValueChange={(id) => setActiveId(String(id))}
+                aria-label={__('Preview', 'tangible-wp-appearance')}
+              >
+                {previews.map((preview) => (
+                  <SegmentedControl.Item key={preview.id} value={preview.id}>
+                    {preview.label}
+                  </SegmentedControl.Item>
+                ))}
+              </SegmentedControl>
+            )}
+            {darkMode && (
+              <SegmentedControl
+                variant="pill"
+                size="md"
+                value={scheme}
+                onValueChange={(next) => setScheme(String(next))}
+                aria-label={__('Preview color scheme', 'tangible-wp-appearance')}
+                className="tangible-appearance-preview__scheme"
+              >
+                <SegmentedControl.Item value="light">
+                  {__('Light', 'tangible-wp-appearance')}
                 </SegmentedControl.Item>
-              ))}
-            </SegmentedControl>
-          )}
-          <SegmentedControl
-            variant="pill"
-            size="md"
-            value={scheme}
-            onValueChange={(next) => setScheme(String(next))}
-            aria-label={__('Preview color scheme', 'tangible-wp-appearance')}
-            className="tangible-appearance-preview__scheme"
-          >
-            <SegmentedControl.Item value="light">
-              {__('Light', 'tangible-wp-appearance')}
-            </SegmentedControl.Item>
-            <SegmentedControl.Item value="dark">
-              {__('Dark', 'tangible-wp-appearance')}
-            </SegmentedControl.Item>
-          </SegmentedControl>
-        </div>
+                <SegmentedControl.Item value="dark">
+                  {__('Dark', 'tangible-wp-appearance')}
+                </SegmentedControl.Item>
+              </SegmentedControl>
+            )}
+          </div>
+        )}
         <style>{css}</style>
         {/* Two elements on purpose. The outer is the panel's chrome — border,
             radius, clipping — in the ADMIN's tokens; the inner is the stage,
