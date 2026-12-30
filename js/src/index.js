@@ -21,6 +21,7 @@ export { deriveLadder, RUNGS } from './ladder';
 export { contrastRatio, contrastFailures, CONTRAST_PAIRS } from './contrast';
 export {
   TUI_DEFAULTS,
+  TUI_DARK_DEFAULTS,
   TUI_LAYOUT_DEFAULTS,
   TUI_VERSION,
   LADDERS,
@@ -46,6 +47,7 @@ export {
   withNeutral,
   withoutLadder,
 } from './theme-draft';
+export { completeDark, deriveDarkLadder, effectiveDarkColors } from './dark-theme';
 export { APPEARANCE_PATH, fetchTheme, saveTheme } from './api';
 export { previewStyle, previewCss } from './preview-style';
 // Plugins whose preview content mounts JavaScript import these BY PATH

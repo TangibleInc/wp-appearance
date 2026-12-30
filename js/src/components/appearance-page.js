@@ -9,6 +9,7 @@ import { __ } from '@wordpress/i18n';
 import { Accordion, Button, Icon, Notice, useToast } from '@tangible/ui';
 // By path — see mount.js for why not the kit's index.
 import { saveTheme } from '../api';
+import { completeDark, lacksDark } from '../dark-theme';
 import { ColorsSection } from './colors-section';
 import { LayoutSection } from './layout-section';
 import { PreviewSection } from './preview-section';
@@ -22,6 +23,9 @@ const EMPTY_THEME = { version: 1 };
  * whole on save. "Dirty" is the draft differing from what was last stored;
  * discarding is going back to it. Validation errors from the server come
  * back keyed by dotted path and are handed down to the control they name.
+ *
+ * The dark half is derived as the theme is saved, so it is never an edit of
+ * its own. A theme saved before that existed can be saved as it stands.
  *
  * @param {Object} props
  * @param {Object} [props.initialTheme] the stored theme, preloaded by PHP
@@ -37,6 +41,7 @@ export function AppearancePage({ initialTheme, docsUrl, previews = [] }) {
   const [failure, setFailure] = useState(null);
 
   const dirty = useMemo(() => JSON.stringify(draft) !== JSON.stringify(saved), [draft, saved]);
+  const missingDark = useMemo(() => lacksDark(saved), [saved]);
 
   const update = useCallback((transform) => setDraft((current) => transform(current)), []);
 
@@ -57,7 +62,7 @@ export function AppearancePage({ initialTheme, docsUrl, previews = [] }) {
     setErrors({});
     setFailure(null);
     try {
-      const stored = await saveTheme(draft);
+      const stored = await saveTheme(completeDark(draft));
       setSaved(stored);
       setDraft(stored);
       toast({ description: __('Appearance saved.', 'tangible-wp-appearance') });
@@ -140,6 +145,18 @@ export function AppearancePage({ initialTheme, docsUrl, previews = [] }) {
         </Accordion.Item>
       </Accordion>
 
+      {missingDark && (
+        <Notice theme="info" size="sm" announce="off" className="tangible-appearance__missing-dark">
+          <Notice.Head
+            icon={<Icon name="info" size="md" />}
+            title={__(
+              'Your colors don’t apply in dark mode yet. Save to add dark versions of them.',
+              'tangible-wp-appearance'
+            )}
+          />
+        </Notice>
+      )}
+
       {failure && (
         <Notice
           theme="danger"
@@ -152,7 +169,7 @@ export function AppearancePage({ initialTheme, docsUrl, previews = [] }) {
       )}
 
       <div className="tangible-appearance__actions">
-        <Button theme="primary" onClick={handleSave} disabled={!dirty || saving}>
+        <Button theme="primary" onClick={handleSave} disabled={(!dirty && !missingDark) || saving}>
           {saving
             ? __('Saving…', 'tangible-wp-appearance')
             : __('Save Settings', 'tangible-wp-appearance')}

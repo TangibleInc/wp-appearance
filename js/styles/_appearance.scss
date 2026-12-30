@@ -209,8 +209,14 @@
     min-width: 0;
   }
 
-  .tangible-appearance-preview__switcher {
-    align-self: flex-start;
+  .tangible-appearance-preview__controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--tui-spacing-xs, 8px);
+  }
+
+  .tangible-appearance-preview__scheme {
+    margin-inline-start: auto;
   }
 
   // The frame is the panel's chrome, in the admin's tokens: it must not

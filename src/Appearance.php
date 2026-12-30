@@ -32,8 +32,9 @@ namespace Tangible\WP\Appearance;
  *                        ladder: { strongest … subtlest: colour } },
  *                    neutral: { bg, bg_surface, …, border, divider: colour },
  *                    focus_ring: colour }
- *   colors_dark    the same shape, for retheming TUI's dark palette.
- *                  Reserved: accepted and emitted, no UI writes it yet.
+ *   colors_dark    the same shape, for TUI's dark palette. The panel
+ *                  derives it from `colors` on save; a ladder with mode
+ *                  custom is left alone.
  *   layout         { spacing_base, base_font_size, border_width,
  *                    border_width_bold: px number,
  *                    radius_preset: squared|rounded|pill|custom,

@@ -94,7 +94,7 @@ final class CssEmitterTest extends TestCase {
             CSS, $css);
     }
 
-    public function testADarkMapGoesAtTuisDarkSelectorAfterTheLightBlock(): void {
+    public function testADarkMapGoesAtTuisDarkSelectorsAfterTheLightBlock(): void {
         $css = CssEmitter::css(['version' => 1,
             'colors' => ['neutral' => ['bg' => '#fff']],
             'layout' => ['spacing_base' => 4],
@@ -108,9 +108,17 @@ final class CssEmitterTest extends TestCase {
             :where(.tui-interface) {
               --tui-spacing-base: 4px;
             }
-            :where(.tui-interface)[data-theme="dark"] {
+            :where(.tui-interface)[data-theme="dark"],
+            :where([data-theme="dark"]) .tui-interface:where(:not([data-theme])) {
               --tui-color-bg: #0b0b0f;
               --tui-focus-ring-color: #93c5fd;
+            }
+            @media (prefers-color-scheme: dark) {
+            :where(.tui-interface)[data-theme="auto"],
+            :where([data-theme="auto"]) .tui-interface:where(:not([data-theme])) {
+              --tui-color-bg: #0b0b0f;
+              --tui-focus-ring-color: #93c5fd;
+            }
             }
             CSS, $css);
     }
@@ -134,8 +142,15 @@ final class CssEmitterTest extends TestCase {
             :where(.tui-interface[data-tangible-theme="course-123"]) {
               --tui-border-width: 2px;
             }
-            :where(.tui-interface[data-tangible-theme="course-123"])[data-theme="dark"] {
+            :where(.tui-interface[data-tangible-theme="course-123"])[data-theme="dark"],
+            :where([data-theme="dark"]) .tui-interface:where([data-tangible-theme="course-123"]:not([data-theme])) {
               --tui-focus-ring-color: #fcd34d;
+            }
+            @media (prefers-color-scheme: dark) {
+            :where(.tui-interface[data-tangible-theme="course-123"])[data-theme="auto"],
+            :where([data-theme="auto"]) .tui-interface:where([data-tangible-theme="course-123"]:not([data-theme])) {
+              --tui-focus-ring-color: #fcd34d;
+            }
             }
             CSS, $css);
     }
