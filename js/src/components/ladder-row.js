@@ -23,9 +23,10 @@ import { ColorControl } from './color-control';
  * @param {Object}   props.draft    the draft theme
  * @param {Function} props.onChange (theme => theme) => void
  * @param {Object}   props.errors   path => message, from the server
+ * @param {Object}   props.defaults what an untouched ladder shows
  */
-export function LadderRow({ name, label, draft, onChange, errors }) {
-  const ladder = effectiveLadder(draft, name);
+export function LadderRow({ name, label, draft, onChange, errors, defaults }) {
+  const ladder = effectiveLadder(draft, name, defaults);
   const shadesId = useId();
   const rungs = rungLabels();
   const custom = ladder.mode === 'custom';
@@ -36,7 +37,7 @@ export function LadderRow({ name, label, draft, onChange, errors }) {
         label={label}
         value={ladder.base}
         overridden={ladder.overridden}
-        onChange={(hex) => onChange((theme) => withLadderBase(theme, name, hex))}
+        onChange={(hex) => onChange((theme) => withLadderBase(theme, name, hex, defaults))}
         onReset={() => onChange((theme) => withoutLadder(theme, name))}
         error={errors[`colors.${name}.base`] ?? errors[`colors.${name}`]}
       />
@@ -50,7 +51,7 @@ export function LadderRow({ name, label, draft, onChange, errors }) {
             size="sm"
             checked={custom}
             onCheckedChange={(on) =>
-              onChange((theme) => withLadderMode(theme, name, on ? 'custom' : 'derived'))
+              onChange((theme) => withLadderMode(theme, name, on ? 'custom' : 'derived', defaults))
             }
             label={__('Custom', 'tangible-wp-appearance')}
             /* translators: %s: a ladder's name, e.g. "Primary" */
@@ -74,7 +75,7 @@ export function LadderRow({ name, label, draft, onChange, errors }) {
                   <ColorField
                     value={hex}
                     onValueChange={(next) =>
-                      onChange((theme) => withLadderRung(theme, name, rung, next))
+                      onChange((theme) => withLadderRung(theme, name, rung, next, defaults))
                     }
                     formats={['hex']}
                     alpha={false}

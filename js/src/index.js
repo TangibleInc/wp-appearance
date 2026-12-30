@@ -47,6 +47,12 @@ export {
   withNeutral,
   withoutLadder,
 } from './theme-draft';
+export {
+  appliedTheme,
+  defaultsWith,
+  prefersThemeColors,
+  withThemeColorsPreferred,
+} from './theme-colors';
 export { completeDark, deriveDarkLadder, effectiveDarkColors } from './dark-theme';
 export { APPEARANCE_PATH, fetchTheme, saveTheme } from './api';
 export { previewStyle, previewCss } from './preview-style';

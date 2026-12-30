@@ -77,6 +77,13 @@
     min-width: 0;
   }
 
+  .tangible-appearance-theme-colors {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    max-inline-size: 65ch;
+  }
+
   // One token: label + reset on a line, the field below.
   .tangible-appearance-control {
     display: flex;

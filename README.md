@@ -59,6 +59,7 @@ The theme lives in the `tangible_appearance` option and is stored **sparse**: on
 ```
 version        1
 color_scheme   light | auto | dark (reserved: nothing reads it yet)
+prefer_theme_colors   true, or absent: the WordPress theme's colors win
 colors         primary|secondary|info|success|warning|danger:
                  { mode: derived|custom, base?: color,
                    ladder: { strongest, stronger, strong, base, soft, subtle, subtlest } }
@@ -74,6 +75,27 @@ The panel derives color ladders and radius steps. PHP stores and prints the resu
 
 On save the panel also derives `colors_dark` from the color ladders, the text on accents and the focus ring, so a site's brand shows in dark mode too. It keeps the chosen color where that is legible on TUI's dark surfaces and otherwise moves it to the nearest lightness that is. Other neutrals stay on TUI's dark values. A dark ladder stored with `mode: custom` is never changed. A theme saved before the panel did this has no dark colors until it's saved again; the page says so where dark mode settings are shown.
 
+### Colors from the WordPress theme
+
+A theme with colors of its own can offer them, so Tangible plugins match it:
+
+```php
+add_filter( 'tangible_appearance_theme_colors', fn (): array => [
+	'colors'      => [
+		'primary'    => [ 'mode' => 'custom', 'ladder' => [ 'strongest' => '#0b1352', /* … all seven shades … */ ] ],
+		'neutral'    => [ 'bg' => '#ffffff', 'fg' => '#111928' ],
+		'focus_ring' => '#2563eb',
+	],
+	'colors_dark' => [ /* the same, for dark */ ],
+] );
+```
+
+The shape is the stored one, and every value must be a literal color, not `var()`. Anything invalid is dropped on its own, and so is a ladder without all seven shades. Offer both halves: a ladder without a dark one gets TUI's in dark mode.
+
+Colors set in Tangible Appearance win, and the theme's fill in the rest. When a theme offers colors, the settings page shows a switch that turns that round (`prefer_theme_colors`). Nothing is lost: the settings stay stored, and layout and any color the theme doesn't have still come from them. The theme's colors are never stored, so a change to them shows at once.
+
+### Printing
+
 On the **front end only**, the package attaches the theme to the `tangible-ui` handle as inline CSS (`wp_enqueue_scripts`, priority 100). A page that loads no Tangible stylesheet prints nothing. wp-admin keeps the plugins' WordPress-admin look on purpose: a site's brand doesn't belong there.
 
 The overrides are printed at `:where(.tui-interface)`, zero specificity, after TUI's own tokens, so they win on source order and TUI's dark mode still applies. The dark overrides are printed at TUI's own dark selectors: `data-theme="dark"` on the interface or on an ancestor, and `data-theme="auto"` when the visitor's system is dark. **A plugin stylesheet must never set TUI variables at a higher specificity:** it prints after `tangible-ui` and would beat both the site's theme and dark mode.
@@ -81,6 +103,7 @@ The overrides are printed at `:where(.tui-interface)`, zero specificity, after T
 | API | Does |
 |---|---|
 | `Appearance::load()` | The stored theme. |
+| `ThemeColors::applyTo( array $theme )` | The stored theme with the WordPress theme's colors applied: what the front end prints. Use it wherever you print a theme yourself. |
 | `Appearance::save( array $theme )` | Validates and replaces the whole theme. Throws `InvalidAppearance`, whose `errors` are keyed by dotted path. |
 | `Appearance::normalize( array $theme )` | Validates without saving. |
 | `CssEmitter::css( array $theme, ?string $scope = null )` | The theme as CSS. A `$scope` writes it for `[data-tangible-theme="<scope>"]` instead of the whole site. |
@@ -95,6 +118,7 @@ The overrides are printed at `:where(.tui-interface)`, zero specificity, after T
 
 - **`tangible_appearance_previews`** (filter): content for the panel's live preview, one entry per plugin. Each entry is `[ 'id' => 'quiz', 'label' => __( 'Quiz', 'my-plugin' ), 'render' => fn (): string => '…', 'enqueue' => fn () => … ]`. `id` is `[a-z0-9_-]`, `enqueue` is optional, and an invalid or failing entry is dropped with `_doing_it_wrong()`. The HTML is placed in a `.tui-interface` frame on the settings page, not an iframe, so the plugin's own front-end styles apply. Scripts that enhance that markup should start on the `tangible-appearance:preview-mounted` document event (the frame is in `detail.root`), not on `DOMContentLoaded`.
 - **`tangible_appearance_dark_mode`** (filter): whether the settings page shows its dark mode settings. Default `false`. Return `true` from a plugin that puts dark mode on the site, or from a snippet: `add_filter( 'tangible_appearance_dark_mode', '__return_true' );`. It only affects what the page shows: dark colors are always derived on save and printed, so any interface with `data-theme="dark"` gets the site's brand.
+- **`tangible_appearance_theme_colors`** (filter): the active WordPress theme's colors; see [Colors from the WordPress theme](#colors-from-the-wordpress-theme). Default none.
 - **`tangible_appearance_docs_url`** (filter): where the panel's help link points. Default `https://docs.tangiblelms.com/`.
 
 ## Translations
